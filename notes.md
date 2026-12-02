@@ -76,3 +76,26 @@ For SD Guthrie's "Group at a Glance" questions (landbank, mills, countries), BM2
 
 ### Auditor questions fail in both methods
 KLK and IOI auditor questions (q010, q027) were missed by BM25 (not in the top 100) and by dense. Possible cause: the page says AUDITORS and the question says auditor, and my BM25 does no stemming. To test.
+
+### Stemming and stopwords for BM25 (chunk size 1200, strict scoring, 42 questions)
+Stemming alone made BM25 worse at recall@10 (0.76 to 0.69, 3 questions fewer). Stemming plus stopword removal improved BM25 (0.76 to 0.81, 2 questions more). In hybrid, both variants raised recall@1 from 0.36 to 0.43 and MRR from 0.52 to 0.56/0.57, but recall@10 dropped from 0.86 to 0.83 and neither found a question that plain hybrid missed. Result: inconclusive. I kept plain hybrid as the working configuration.
+
+### Auditor questions: the plural-versus-singular guess was only partly right
+With stemming, KLK's auditor question (q010) moved from rank 89 to 23 in hybrid, still outside the top 10. IOI's auditor question (q027) stayed near rank 60 and the audit committee chair question (q026) stayed missing. Remaining suspicion: the answer sits inside a long chunk of addresses and titles, so the chunk is diluted. To test with chunk sizes.
+
+### Stemming hurt the SD Guthrie "Group at a Glance" questions
+BM25 ranked q029 (palm oil mills) 4th and q030 (countries) 1st without stemming, but 37th and 13th with it. Cause not investigated.
+
+### Exploratory results are not final
+I compared 7 retrieval configurations on the same 42 questions. Choosing the best one on those questions is tuning on the test set, so every number so far is exploratory. The winner gets confirmed on held-out questions after the golden set is expanded and split.
+
+
+
+### Chunk size comparison (hybrid search, strict scoring, 42 questions)
+Hybrid at 600 characters: R@1 0.36, R@5 0.67, R@10 0.76, MRR 0.50. At 1200: 0.36, 0.71, 0.86, 0.52. At 2000: 0.29, 0.64, 0.71, 0.46. 1200 was best on every metric except R@1, where it tied with 600. 1200 is about 4 questions ahead of 600 at R@10 and about 6 ahead of 2000. Exploratory: all three sizes were scored on the same 42 questions.
+
+### Smaller chunks did not fix the stubborn questions
+The hypothesis that short facts get diluted inside large chunks was not supported. At 600 characters the SD Guthrie "Group at a Glance" questions (q028 to q030) and the IOI auditor and committee questions (q026, q027) were still missed or ranked low, and a different set of questions began failing instead (q033, q035 for dense, q011, q015).
+
+### Dense search got worse with bigger chunks
+Dense recall@10 was 0.76 at 1200 and 0.60 at 2000. Possible cause, not verified: the embedding model reads only about 512 tokens, so number-heavy 2000-character chunks may be cut off. BM25 was nearly unaffected by chunk size (recall@10 between 0.76 and 0.79).
