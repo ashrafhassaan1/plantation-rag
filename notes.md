@@ -120,3 +120,22 @@ It fits q026 and q027. The other three look like topic mixing: the fact is a sma
 
 ### Next tests
 A context header ("IOI Corporation Berhad (IOI) Annual Report 2025") prepended to every chunk's searchable text, then page-aware chunking so no chunk crosses a page boundary.
+
+
+
+
+### Context header on every chunk (hybrid, chunk size 1200, strict scoring, 42 questions)
+Prepending a short header ("IOI Corporation Berhad (IOI) Annual Report 2025") to each chunk's searchable text gave hybrid recall@1 0.38, @3 0.60, @5 0.79, @10 0.86, MRR 0.54, against plain hybrid 0.36, 0.67, 0.71, 0.86, 0.52. That is +1 question at R@1, -3 at R@3, +3 at R@5, tied at R@10. Evidence for finding a question is still checked on the original chunk text, not the header. Result: inconclusive, so I did not adopt it.
+
+### The header hurt dense search
+Dense-only recall@3 fell from 0.55 to 0.43 and recall@10 from 0.76 to 0.71 with the header. Cause not verified.
+
+### My prediction about the header was wrong
+I expected the header to fix the two chunks that lacked the company name (IOI committee chair q026, IOI auditor q027) and not the SD Guthrie "Group at a Glance" questions. It was the reverse. q028, q029 and q030 jumped from ranks 40, 16 and 44 to 4, 2 and 1, although their chunk already contained the company name. q027 got worse (rank 65 to 144), q026 moved from not found to 76, q010 from 89 to 19.
+
+### New hypothesis: the header acts as a soft company filter
+Repeating the company name in every chunk of that company may simply make questions that name the company match that company's chunks more strongly. A hard company filter might do the same more cleanly. All 42 golden questions name their company, so any company-aware method looks better on this set than in real use. Next test: routing by detected company, reported separately.
+
+### Indexing time
+Embedding all 3,974 chunks... [correction: 967 for size 2000, 3,974 for size 600]. Embedding the 1200-character chunks with headers took 19 minutes on Colab's CPU. Next time I switch Colab to a free GPU before re-embedding.
+
