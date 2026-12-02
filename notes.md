@@ -55,3 +55,13 @@ Three misses are SD Guthrie's "Group at a Glance" page (landbank, mills, countri
 
 ### Small test set
 With 42 questions, one question is worth about 2.4 points of recall. Differences of a few points between configurations are not evidence. I need either bigger gaps or more questions.
+
+
+### Hybrid search results (chunk size 1200, strict scoring, 42 questions)
+Hybrid (BM25 + dense, reciprocal rank fusion) scored recall@1 0.36, @5 0.71, @10 0.86 and MRR 0.52, against dense-only 0.26, 0.62, 0.76 and 0.43. That is about 4 more questions found in the top 10. BM25 alone matched dense. With 42 questions this is encouraging, not proven.
+
+### BM25 rescued list-style pages, but hybrid did not always keep the gain
+For SD Guthrie's "Group at a Glance" questions (landbank, mills, countries), BM25 ranked the right chunk much higher than dense. In hybrid, q030 fell from BM25 rank 1 to rank 44, because the fusion favours chunks that appear in both lists.
+
+### Auditor questions fail in both methods
+KLK and IOI auditor questions (q010, q027) were missed by BM25 (not in the top 100) and by dense. Possible cause: the page says AUDITORS and the question says auditor, and my BM25 does no stemming. To test.
