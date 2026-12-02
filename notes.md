@@ -99,3 +99,13 @@ The hypothesis that short facts get diluted inside large chunks was not supporte
 
 ### Dense search got worse with bigger chunks
 Dense recall@10 was 0.76 at 1200 and 0.60 at 2000. Possible cause, not verified: the embedding model reads only about 512 tokens, so number-heavy 2000-character chunks may be cut off. BM25 was nearly unaffected by chunk size (recall@10 between 0.76 and 0.79).
+
+
+### Reranking (cross-encoder/ms-marco-MiniLM-L-6-v2, hybrid top 30 and top 50, chunk size 1200)
+Reranking the hybrid top 30 gave recall@1 0.38, @5 0.76, @10 0.83 and MRR 0.54, against plain hybrid 0.36, 0.71, 0.86 and 0.52. At top-5 it gained 6 questions and lost 4. At top-10 it gained 1 and lost 2. A pool of 50 gave the same scores. This is within noise on 42 questions. Number questions got slightly worse (recall@5 0.78 to 0.74). I kept plain hybrid.
+
+### Reranking is slow on CPU
+Median 7.4 seconds per question for a pool of 30 and 13 seconds for a pool of 50 on Colab's free CPU. The accuracy gain does not justify that latency. Hybrid retrieval time on its own has not been measured yet.
+
+### Pool ceiling: three questions no reranker can fix
+Hybrid's top 30 contains the evidence for 37 of 42 questions (0.88) and its top 50 for 39 of 42 (0.93). The three questions outside the top 50 are the KLK auditor (q010), the IOI auditor (q027) and the IOI audit committee chair (q026), all on corporate information pages. A reranker can only reorder candidates, so these need a fix in first-stage search or in the chunks.
