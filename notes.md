@@ -37,6 +37,17 @@ bge-small-en-v1.5 reads at most about 512 tokens. Number-heavy table text uses m
 ### "Who is the Chairman of IOI Corporation?"
 The right chunk (p.18-19, Tan Sri Peter Chin Fah Kui, Non-Independent Non-Executive Chairman) came 3rd. Ranked above it were director and management profiles that repeat the company name often. Right chunk, wrong rank.
 
+
+
+### Chunk size comparison (hybrid search, strict scoring, 42 questions)
+Hybrid at 600 characters: R@1 0.36, R@5 0.67, R@10 0.76, MRR 0.50. At 1200: 0.36, 0.71, 0.86, 0.52. At 2000: 0.29, 0.64, 0.71, 0.46. 1200 was best on every metric except R@1, where it tied with 600. 1200 is about 4 questions ahead of 600 at R@10 and about 6 ahead of 2000. Exploratory: all three sizes were scored on the same 42 questions.
+
+### Smaller chunks did not fix the stubborn questions
+The hypothesis that short facts get diluted inside large chunks was not supported. At 600 characters the SD Guthrie "Group at a Glance" questions (q028 to q030) and the IOI auditor and committee questions (q026, q027) were still missed or ranked low, and a different set of questions began failing instead (q033, q035 for dense, q011, q015).
+
+### Dense search got worse with bigger chunks
+Dense recall@10 was 0.76 at 1200 and 0.60 at 2000. Possible cause, not verified: the embedding model reads only about 512 tokens, so number-heavy 2000-character chunks may be cut off. BM25 was nearly unaffected by chunk size (recall@10 between 0.76 and 0.79).
+
 ### "What climate change risks does SD Guthrie identify?"
 The useful chunk (p.49-50, uncertain weather conditions and global warming) came 4th, behind general sustainability text.
 
