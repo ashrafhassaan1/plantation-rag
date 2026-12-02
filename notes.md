@@ -109,3 +109,14 @@ Median 7.4 seconds per question for a pool of 30 and 13 seconds for a pool of 50
 
 ### Pool ceiling: three questions no reranker can fix
 Hybrid's top 30 contains the evidence for 37 of 42 questions (0.88) and its top 50 for 39 of 42 (0.93). The three questions outside the top 50 are the KLK auditor (q010), the IOI auditor (q027) and the IOI audit committee chair (q026), all on corporate information pages. A reranker can only reorder candidates, so these need a fix in first-stage search or in the chunks.
+
+
+
+### Looking at the chunks behind five stubborn questions
+IOI audit committee chair (q026): the chunk is a list of board names with no company name. IOI auditor (q027): the chunk begins mid-page, and the company name appears only inside website addresses, because the "Corporate Information" heading is in the previous chunk. My first check was a substring test, so "ioi" matched inside "ioigroup.com" and overstated the match. KLK auditor (q010): the company name is present, but the auditor line sits at the end of a chunk dominated by a list of directors. SD Guthrie landbank and countries (q028, q030): the company name is present, but one chunk spans pages 2 and 3 and mixes a values statement, the key figures and an awards page.
+
+### Missing company name explains at most two of the five
+It fits q026 and q027. The other three look like topic mixing: the fact is a small part of a chunk about something else. Not proven.
+
+### Next tests
+A context header ("IOI Corporation Berhad (IOI) Annual Report 2025") prepended to every chunk's searchable text, then page-aware chunking so no chunk crosses a page boundary.
