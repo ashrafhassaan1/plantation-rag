@@ -155,3 +155,13 @@ Repeating the company name in every chunk of that company may simply make questi
 ### Indexing time
 Embedding all 3,974 chunks... [correction: 967 for size 2000, 3,974 for size 600]. Embedding the 1200-character chunks with headers took 19 minutes on Colab's CPU. Next time I switch Colab to a free GPU before re-embedding.
 
+
+### Company routing (detect the company in the question, search only its chunks; hybrid, 1200, strict scoring, 42 questions)
+Company detected in 41 of 42 questions (one question names no company, probably q004). Routing alone: recall@1 0.33, @3 0.69, @5 0.74, @10 0.86, MRR 0.52, against plain hybrid 0.36, 0.67, 0.71, 0.86, 0.52. Nothing gained or lost at top-10. Plain hybrid's top-1 was never from the wrong company, though 14% of its top-10 results were (4% with the header). Header plus routing: recall@10 0.83 (lost q022), no question gained over header alone.
+
+### My soft-filter hypothesis for the header was wrong
+Routing did not reproduce the header's gain on q028, q029 and q030 (ranks 37, 15 and 50 with routing, 4, 2 and 1 with the header), and the header still helped with routing on. So the header is not just a company filter. Mechanism unknown.
+
+### Stopping retrieval tuning on the 42-question set
+Chunk size, stemming, stopwords, reranking, header and routing each moved one to three questions, which is within noise at this size, and I have compared well over a dozen configurations on the same questions. Working configuration: plain hybrid, 1200 characters, no reranker. The header is a candidate to retest on held-out questions. The three questions nothing fixes (KLK auditor q010, IOI auditor q027, IOI committee chair q026) are on corporate-information pages of labelled fields, so they probably need structure-aware handling, not different search settings.
+
