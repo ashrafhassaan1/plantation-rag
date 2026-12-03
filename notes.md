@@ -165,3 +165,18 @@ Routing did not reproduce the header's gain on q028, q029 and q030 (ranks 37, 15
 ### Stopping retrieval tuning on the 42-question set
 Chunk size, stemming, stopwords, reranking, header and routing each moved one to three questions, which is within noise at this size, and I have compared well over a dozen configurations on the same questions. Working configuration: plain hybrid, 1200 characters, no reranker. The header is a candidate to retest on held-out questions. The three questions nothing fixes (KLK auditor q010, IOI auditor q027, IOI committee chair q026) are on corporate-information pages of labelled fields, so they probably need structure-aware handling, not different search settings.
 
+
+
+## Golden set v2 (Phase 4)
+
+### Growth from 42 to 131 questions
+I added 79 answerable questions (narrative facts, numbers, names, joint-venture stakes), 10 cross-company comparison questions and 10 unanswerable questions. An AI assistant drafted the new rows from the cleaned report text. A script checks every evidence sentence against its page, and I review each new row against the PDF. The column "reviewed" records which rows I have checked.
+
+### Dev/test split
+The original 42 questions are all in dev, because I used them to compare configurations. Only the new questions were split into dev and test (60/40, by category). The test split has 35 rows (31 answerable). I tune on dev only and run the test split once, on the final configuration. With 31 questions, one question is about 3 points.
+
+### Unanswerable questions
+Ten questions ask for facts that the reports do not contain (for example, IOI hectares in Liberia). I check that one key term never appears in that company's report. This is a weak check, so I confirm each by searching the PDF myself.
+
+### Known gaps
+Half the questions ask for a number. There are no multi-hop questions of 2 to 3 relationship steps yet, which the graph phase will need.
