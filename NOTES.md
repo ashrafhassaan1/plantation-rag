@@ -1,6 +1,6 @@
 # NOTES: decisions, findings and mistakes (newest at the bottom)
 
-**Start here when you come back:** read README.md "Where we are", run the restore cell, run `pytest`, then continue
+**Start here when you come back:** read README.md "Where we are", activate the venv, run `pytest`, then continue
 with the item marked NEXT. The numbers below are the ones to quote; do not quote anything not listed here.
 
 ## Phase 1-2: corpus and parsing
@@ -113,7 +113,7 @@ Grading rules, written before grading:
   citation accuracy. Not fixed yet.
 
 ## Answer results on dev, grading finished
-- Correct 86/90 answerable (42 matched automatically, 45 labelled by hand by me, one grader).
+- Correct 86/90 answerable (42 matched automatically, 45 labelled by hand by me; Claude reviewed the labels and flagged some, see "Grading history").
 - Unanswerable questions refused: 6/6 (a small set).
 - Wrong: q026, q053, q113, q121. In all four, search did not put all the needed evidence in the 10 passages.
   q026, q113 and q121 were refused; q053 gave only part of the figure (RM60.0 million instead of RM187.5 million).
@@ -144,15 +144,28 @@ Grading rules, written before grading:
 ## Final test results (run once, frozen configuration)
 - Retrieval (31 answerable): R@1 0.35, R@3 0.58, R@5 0.65, R@10 0.81, MRR 0.51.
 - Answers: correct 26/31; unanswerable refused 4/4; answerable refused 4/31; number on a cited page 18/19.
-- Grading: 12 matched automatically; 15 labelled by hand by me, one grader (14 yes, 1 no).
+- Grading: 12 matched automatically; 15 graded first by Claude (14 yes, 1 no) and then by me after seeing that result (see "Grading history").
   Labels are in `eval/answer_labels_test.csv`. q120 was first labelled yes, then changed to no on review (part of the
   answer was missing).
 - Wrong: q058, q107, q116, q117 (refused), q120 (partial). In all five, search missed some of the evidence.
 - Nothing may be tuned on these questions now.
+
+## Grading history (full account, added after review)
+- Dev: round 1 (86/90): I labelled 45 by hand; Claude flagged q053, q101, q090 and I changed q053 and q101. Round 2 (after the
+  page-number fix): Claude flagged q053, q104, q114; they went from yes to no. Final dev split: 58 matched by code, 29 by hand.
+  Without these changes dev would read 87/90.
+- Test: Claude graded the 15 unmatched answers first (14 yes, 1 no). I then graded them, having seen that result. My labels
+  agreed on 14; on q120 I first said yes, then agreed on no (the grading rule says an answer missing part is wrong). Final 26/31;
+  my first labels would have given 27/31. Claude's first-pass labels are kept in `eval/answer_labels_test_ai_first_pass.csv`.
+- The test split was run once through retrieval and once through answering (35 cache entries, one each).
+  No prompt, top-k, chunking or model change was made after the first test run.
+- Golden set: the new rows (q043-q131) were drafted by an AI assistant and I checked them against the PDFs.
+- README claim corrected: page numbers are verified on all but 3 kept pages (2 IOI, 1 KLK), not on every page.
 
 ## Open items
 - NEXT: a demo if time allows.
 - Future work, not built: comparison decomposition, retrieval weak spots, LLM judge, CI gate, graph layer.
 
 ## Acknowledgement
-Claude (an AI assistant by Anthropic) was used for help with this project.
+Claude (an AI assistant by Anthropic) helped throughout: it drafted most of the golden-set questions, wrote much of the code and
+tests, reviewed labels and graded part of the test answers. I ran, checked and decided. See "How this project was built" in the README.
