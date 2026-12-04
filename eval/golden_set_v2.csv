@@ -1,0 +1,132 @@
+id,split,category,answerable,question,answer,evidence,reviewed
+q001,dev,number,yes,What share of KLK's oil palm planted area is located in Indonesia?,57%,klk_2025 p.28: 57% of the oil palm planted area is in Indonesia,yes
+q002,dev,number,yes,How large is the total plantation landbank of KLK?,"355,828 hectares","klk_2025 p.28: a landbank of 355,828 hectares",yes
+q003,dev,number,yes,How many of its own palm oil mills does KLK use to process fresh fruit bunches?,34,klk_2025 p.28: 34 of KLK's own palm oil mills,yes
+q004,dev,number,yes,What was the weighted average age of KLK's palms in FY2025?,13.9 years,klk_2025 p.37: weighted average age of palms stood at 13.9 years,yes
+q005,dev,number,yes,What revenue did KLK record for its 2025 financial year?,RM25.02 billion,klk_2025 p.4: REVENUE FY2025 RM25.02 billion,yes
+q006,dev,number,yes,How much profit was attributable to KLK's equity holders in FY2025?,RM817.3 million,klk_2025 p.4: PROFIT ATTRIBUTABLE TO EQUITY HOLDERS FY2025 RM817.3 million,yes
+q007,dev,number,yes,What dividend per share did KLK declare for FY2025?,60 sen,klk_2025 p.4: DIVIDEND PER SHARE FY2025 60 SEN,yes
+q008,dev,number,yes,How much of KLK's planted area is made up of older palms?,"79,505 hectares (27%)","klk_2025 p.37: 79,505 hectares (27%) classified as older palms",yes
+q009,dev,number,yes,How many power-generating biogas plants does KLK currently run at its mills?,10,klk_2025 p.28: We currently have 10 power generating biogas power plants,yes
+q010,dev,name_role,yes,Which firm is KLK's external auditor?,BDO PLT,klk_2025 p.2: AUDITORS BDO PLT,yes
+q011,dev,name_role,yes,Who holds the executive chairman role at KLK?,Tan Sri Dato' Seri Lee Oi Hian,klk_2025 p.2: TAN SRI DATO’ SERI LEE OI HIAN Executive Chairman,yes
+q012,dev,relationship,yes,"How is KLK's Executive Chairman related to its Chief Operating Officer, Lee Jia Zhang?",He is Lee Jia Zhang's father,klk_2025 p.12: the father of Mr. Lee Jia Zhang,yes
+q013,dev,other,yes,In what year did KLK start out as a plantation company?,1906,klk_2025 p.5: started as a plantation company in 1906,yes
+q014,dev,other,yes,"Where is KLK's 1,500-acre freehold industrial park located?","Tanjong Malim, Perak","klk_2025 p.5: 1,500-acre freehold industrial park in Tanjong Malim, Perak",yes
+q015,dev,other,yes,On what date is KLK's 53rd annual general meeting scheduled?,Wednesday 25 February 2026,klk_2025 p.3: Wednesday 25 February 2026,yes
+q016,dev,number,yes,Roughly how many people does IOI employ?,"around 28,000","ioi_2025 p.8: Employing around 28,000 people",yes
+q017,dev,number,yes,How many estates and palm oil mills does IOI have across Malaysia and Indonesia?,94 estates and 15 palm oil mills,"ioi_2025 p.9: we have 94 estates, 15 palm oil mills",yes
+q018,dev,number,yes,What revenue did IOI report for FY2025?,RM11.33 billion,ioi_2025 p.14: Revenue RM11.33 billion,yes
+q019,dev,number,yes,What was IOI's FFB yield per mature hectare in FY2025?,20.49 MT/Ha,ioi_2025 p.66: FFB yield per mature hectare (MT/Ha) 20.49,yes
+q020,dev,number,yes,What total dividend per share did IOI declare for FY2025?,10.5 sen,ioi_2025 p.69: totaling 10.5 sen per ordinary share,yes
+q021,dev,number,yes,How many hectares and mills across IOI's Malaysian and Indonesian operations hold RSPO certification?,"197,698 hectares and 14 mills","ioi_2025 p.15: 197,698 hectares and 14 mills",yes
+q022,dev,number,yes,By which year does IOI aim to reach net zero?,2040,ioi_2025 p.15: net zero goal by 2040,yes
+q023,dev,number,yes,What is IOI Corporation's stock code on Bursa Malaysia?,1961,ioi_2025 p.88: STOCK CODE 1961,yes
+q024,dev,name_role,yes,Who chairs the board of IOI Corporation?,Tan Sri Peter Chin Fah Kui,ioi_2025 p.18: Tan Sri Peter Chin Fah Kui Non-Independent Non-Executive Chairman,yes
+q025,dev,name_role,yes,Who is IOI's Group Managing Director and Chief Executive?,Dato' Lee Yeow Chor,ioi_2025 p.22: DATO’ LEE YEOW CHOR Group Managing Director and Chief Executive,yes
+q026,dev,name_role,yes,Who chairs the IOI Audit and Risk Management Committee?,Dato' Kong Sooi Lin,ioi_2025 p.88: AUDIT AND RISK MANAGEMENT COMMITTEE DATO’ KONG SOOI LIN (Chairman),yes
+q027,dev,name_role,yes,Which firm audits IOI Corporation?,BDO PLT,ioi_2025 p.88: AUDITORS BDO PLT,yes
+q028,dev,number,yes,How much land does SD Guthrie hold in its landbank?,"703,115 hectares","sdguthrie_2025 p.2: Landbank 703,115 hectares",yes
+q029,dev,number,yes,How many palm oil mills does SD Guthrie operate?,63,sdguthrie_2025 p.2: Palm oil mills 63,yes
+q030,dev,number,yes,In how many countries does SD Guthrie operate?,12,sdguthrie_2025 p.2: Operations 12 countries,yes
+q031,dev,number,yes,What net profit did SD Guthrie report for 2025?,RM2.503 billion,sdguthrie_2025 p.34: record net profit of RM2.503 billion,yes
+q032,dev,number,yes,What total dividend per share did SD Guthrie pay for FY2025?,18.10 sen,sdguthrie_2025 p.34: total dividend per share of 18.10 sen,yes
+q033,dev,number,yes,What was SD Guthrie's net debt-to-equity ratio at the end of 2025?,21.1%,sdguthrie_2025 p.34: net debt-to-equity (DE) ratio fell marginally to 21.1% as of 31 December 2025,yes
+q034,dev,number,yes,What proportion of SD Guthrie's Group PBIT did upstream operations contribute?,73%,sdguthrie_2025 p.36: contributing to 73% of the Group’s PBIT,yes
+q035,dev,number,yes,What was SD Guthrie's average oil extraction rate in 2025?,21.18%,sdguthrie_2025 p.36: increased by 0.21 percentage points to 21.18%,yes
+q036,dev,number,yes,What score did SD Guthrie get in the 2025 SPOTT palm oil assessment?,97.5%,sdguthrie_2025 p.9: with an overall score of 97.5%,yes
+q037,dev,number,yes,How big was the sustainability-linked sukuk SD Guthrie issued in November?,RM2.1 billion,sdguthrie_2025 p.5: largest sustainability-linked Sukuk of RM2.1 billion,yes
+q038,dev,relationship,yes,What equity stake does SD Guthrie hold in the joint venture that bought the Eco Business Park 7 land?,30%,sdguthrie_2025 p.36: Guthrie holds a 30% equity stake in this joint venture,yes
+q039,dev,relationship,yes,What equity interest did SD Guthrie International buy in Netherlands-based Marvesa Supply Chain Services?,48%,sdguthrie_2025 p.4: bought 48% equity interest in Netherlands-based Marvesa Supply Chain Services B.V.,yes
+q040,dev,other,yes,What profit did SD Guthrie's industrial development segment book from selling land to Eco Business Park 7?,RM430 million,sdguthrie_2025 p.36: It reported profit of RM430 million from the sale of land,yes
+q041,dev,other,yes,How much land will SD Guthrie and Sime Darby Property jointly develop on Carey Island?,"up to 2,000 acres","sdguthrie_2025 p.4: to develop up to 2,000 acres of land in Carey Island",yes
+q042,dev,other,yes,What target capacity is the solar collaboration between SD Guthrie and Gamuda Energy aiming for?,1.2 GW,sdguthrie_2025 p.4: accumulated target capacity of 1.2 GW,yes
+q043,dev,number,yes,How many hectares of oil palm does KLK have planted in Indonesia?,"168,563 hectares","klk_2025 p.29: Indonesia 168,563 ha",no
+q044,dev,narrative,yes,Which Swedish company is KLK's partner in the new specialty refinery in Pasir Gudang?,AAK AB,klk_2025 p.21: joint venture with Sweden's AAK AB,no
+q045,test,narrative,yes,What is the name of the KLK and AAK joint venture company that will run the Pasir Gudang refinery?,Nura Speciality Oils and Fats Sdn. Bhd.,klk_2025 p.21: to establish Nura Speciality Oils and Fats Sdn. Bhd.,yes
+q046,dev,number,yes,In which year are operations at KLK's Pasir Gudang specialty refinery slated to begin?,2028,klk_2025 p.46: Operations are slated to begin in 2028,no
+q047,dev,narrative,yes,Which carmaker's first Malaysian assembly plant will be located in the KLK TechPark?,BYD,klk_2025 p.21: home to BYD's first automotive assembly plant in Malaysia,no
+q048,dev,number,yes,By which year does KLK aim for net-zero emissions?,2050,klk_2025 p.24: long-term net-zero ambition for 2050,no
+q049,dev,narrative,yes,"To what date has the EU Deforestation Regulation been postponed, according to KLK?",30 December 2026,klk_2025 p.24: postponed to 30 December 2026,no
+q050,dev,number,yes,For how many product groups did KLK complete product carbon footprints in FY2025?,171,klk_2025 p.24: We achieved PCF for 171 product groups,no
+q051,test,number,yes,About how many hectares of oil palm did KLK replant in FY2025?,"approximately 7,500 hectares","klk_2025 p.38: we replanted approximately 7,500 hectares of oil palm",yes
+q052,test,number,yes,What average CPO price did KLK realise in FY2025?,"RM3,964 per mt","klk_2025 p.22: Average CPO and PK prices realised for FY2025 were RM3,964/mt",yes
+q053,dev,number,yes,What non-cash loss did KLK book from its associate Synthomer plc?,RM187.5 million,"klk_2025 p.22: non-cash losses of RM187.5 million from the Group's associate, Synthomer plc",no
+q054,dev,number,yes,How many hectares of arable land do KLK's Western Australian farming operations cover?,"45,555 hectares","klk_2025 p.23: cover 45,555 hectares of arable land",no
+q055,dev,narrative,yes,Which space-agency laboratory is KLK working with on radar-satellite soil and plant moisture estimation?,NASA's Jet Propulsion Laboratory,klk_2025 p.41: In collaboration with NASA's Jet Propulsion Laboratory,no
+q056,dev,number,yes,What percentage of KLK's estates in Indonesia are RSPO-certified?,81%,klk_2025 p.67: Malaysia Indonesia Liberia Certified Estates 100% 81% 100%,no
+q057,test,number,yes,What was KLK's FFB yield in FY2025 in tonnes per hectare?,21.12 mt/ha,klk_2025 p.36: FFB yield increased to 21.12 mt/ha,yes
+q058,test,number,yes,How many estates does KLK operate?,96,klk_2025 p.56: 96 estates,yes
+q059,test,number,yes,What was KLK's net debt to equity ratio in FY2025?,59.4%,klk_2025 p.56: 59.4% net debt to equity ratio,yes
+q060,dev,narrative,yes,Under which brand did KLK unify its pharmaceutical business in Europe?,KLK OLEO Life Science,klk_2025 p.45: the pharmaceutical business was unified under KLK OLEO Life Science,no
+q061,dev,narrative,yes,What are the four pillars of KLK's sustainability framework?,"Marketplace, Environment, Workplace and Community","klk_2025 p.64: Marketplace, Environment, Workplace, Community",no
+q062,dev,narrative,yes,What is KLK's joint venture with Alami Commodities called?,KLK Alami Edible Oils (KAEO),"klk_2025 p.69: KLK Alami Edible Oils (KAEO), a joint venture with Alami Commodities",no
+q063,test,narrative,yes,"Which countries does KLK's plantation landbank cover, other than Malaysia and Indonesia?",Liberia,"klk_2025 p.5: Indonesia (Belitung Island, Sumatra, as well as Kalimantan), and Liberia",yes
+q064,dev,name_role,yes,Who is KLK's Chief Operating Officer?,Lee Jia Zhang,klk_2025 p.2: LEE JIA ZHANG Chief Operating Officer/Executive Director,no
+q065,dev,name_role,yes,Who is KLK's Senior Independent Non-Executive Director?,Quah Poh Keat,klk_2025 p.2: QUAH POH KEAT Senior Independent Non-Executive Director,no
+q066,dev,narrative,yes,What is IOI's stated vision?,To be a leading and sustainable Malaysian business corporation with global presence,ioi_2025 p.8: Our Vision is to be a leading and sustainable Malaysian business corporation with global presence,no
+q067,test,number,yes,"How many research and development centres does IOI have, in addition to its biotechnology centre?",four,ioi_2025 p.9: four research and development centres and a biotechnology centre,yes
+q068,dev,number,yes,To how many countries does IOI export?,over 80,ioi_2025 p.15: Exports to over 80 countries,no
+q069,dev,narrative,yes,Which sustainability index is IOI a constituent of?,FTSE4Good Index,ioi_2025 p.15: A constituent of the FTSE4Good Index,no
+q070,dev,number,yes,What is IOI's total planted area including subsidiaries?,"172,459 hectares","ioi_2025 p.70: total planted area (including subsidiary companies) stands at 172,459 hectares",no
+q071,dev,number,yes,What is the weighted average age of IOI's oil palm?,12 years,ioi_2025 p.70: The weighted average oil palm age is 12 years,no
+q072,dev,number,yes,What profit attributable to owners of the parent did IOI report for FY2025?,"RM1,520.6 million","ioi_2025 p.62: Profit attributable to owners of the parent 1,520.6",no
+q073,dev,number,yes,What was IOI's average CPO selling price in FY2025?,"RM4,332 per MT","ioi_2025 p.66: Average selling price (RM/MT) Crude palm oil 4,332",no
+q074,dev,narrative,yes,Where are IOI's two wholly-owned refineries in Malaysia located?,"Pasir Gudang, Johor and Sandakan, Sabah","ioi_2025 p.79: strategically located in Pasir Gudang, Johor, and Sandakan, Sabah",no
+q075,dev,number,yes,What is the combined annual processing capacity of IOI's two refineries?,1.8 million MT,ioi_2025 p.79: combined annual processing capacity of 1.8 million MT,no
+q076,dev,number,yes,What is IOI's combined annual oleochemical capacity?,"890,000 MT","ioi_2025 p.82: 890,000 MT Combined Annual Oleochemical Capacity",no
+q077,dev,narrative,yes,What labour-related challenge did IOI cite as hurting FFB and oil yields in FY2025?,Shortage of foreign workers,ioi_2025 p.76: Shortage of foreign workers directly impacted the supply chain,no
+q078,dev,narrative,yes,What did IOI establish as the first of its kind in Southeast Asia?,An organic-certified oil palm plantation and palm oil production facility,ioi_2025 p.14: Established Southeast Asia's 1st ORGANIC -CERTIFIED oil palm plantation,no
+q079,test,number,yes,What share of IOI's infield fleet was converted from diesel to electric-powered machinery?,40%,ioi_2025 p.14: Converted 40% of infield fleet from diesel to electric-powered machinery,yes
+q080,test,narrative,yes,On what date was IOI's 2025 annual general meeting held?,4 November 2025,ioi_2025 p.67: Annual General Meeting 4 November 2025,yes
+q081,dev,number,yes,What operating cash flow did IOI generate in FY2025?,"RM1,043.1 million","ioi_2025 p.69: Operating Cash Flow of RM1,043.1 million for FY2025",no
+q082,test,number,yes,How much FFB did IOI produce in FY2025?,2.84 million MT,ioi_2025 p.71: higher FFB production of 2.84 million MT in FY2025,yes
+q083,dev,number,yes,By how much did IOI's plantation segment profit rise in FY2025?,30%,ioi_2025 p.72: notable increase of 30% in our plantation segment profit,no
+q084,test,number,yes,What was IOI's resource-based manufacturing segment profit in FY2025?,RM128.4 million,ioi_2025 p.78: segment profit for FY2025 was RM128.4 million as compared to RM329.3 million for FY2024,yes
+q085,test,name_role,yes,Who is IOI's Senior Independent Non-Executive Director?,Tan Sri Abdul Wahid bin Omar,ioi_2025 p.88: TAN SRI ABDUL WAHID BIN OMAR Senior Independent Non-Executive Director,yes
+q086,test,narrative,yes,What is SD Guthrie's purpose statement?,"Care to Nourish, Dare to Flourish","sdguthrie_2025 p.12: our purpose, ""Care to Nourish, Dare to Flourish""",yes
+q087,test,narrative,yes,What theme did SD Guthrie choose for its 2025 report?,Shaping What's Next,"sdguthrie_2025 p.12: This year's theme, ""Shaping What's Next""",yes
+q088,test,narrative,yes,What is the name of SD Guthrie's sustainability framework unveiled in 2024?,Beyond Zero,"sdguthrie_2025 p.13: Following the unveiling of our ""Beyond Zero"" sustainability framework in 2024",yes
+q089,test,narrative,yes,Where did SD Guthrie commission its first utility-scale solar PV plant?,"Bukit Selarong, Kedah","sdguthrie_2025 p.13: first utility scale solar photovoltaic (PV) plant in Bukit Selarong, Kedah",yes
+q090,dev,number,yes,Roughly how many employees does SD Guthrie have worldwide?,"nearly 83,000","sdguthrie_2025 p.21: Our global workforce of nearly 83,000 employees",no
+q091,test,number,yes,What share of SD Guthrie's fresh fruit bunches comes from smallholders?,around 15%,sdguthrie_2025 p.23: accounting for around 15% of our fresh fruit bunches,yes
+q092,dev,narrative,yes,In which countries does SD Guthrie's upstream business operate?,"Malaysia, Indonesia, Papua New Guinea and Solomon Islands","sdguthrie_2025 p.48: across Malaysia, Indonesia, Papua New Guinea (PNG), and Solomon Islands (SI)",no
+q093,test,number,yes,How many biogas plants does SD Guthrie currently operate?,20,sdguthrie_2025 p.57: Guthrie currently operates 20 biogas plants,yes
+q094,dev,number,yes,What combined refining capacity does SD Guthrie International have?,3.97 million MT,sdguthrie_2025 p.52: 10 refineries with a combined capacity of 3.97 million metric tonnes,no
+q095,test,number,yes,About how many scientists are in SD Guthrie's global R&D team?,close to 200,sdguthrie_2025 p.58: our global team of close to 200 scientists,yes
+q096,dev,number,yes,How much higher a yield did GenomeSelect-planted fields achieve than fields planted with calix600?,15-21%,sdguthrie_2025 p.59: achieved 15-21% higher yield than fields planted with the older calix600,no
+q097,test,number,yes,What is the capacity of SD Guthrie's solar plant in Bukit Selarong?,15 MWac,"sdguthrie_2025 p.57: 15 MWac solar plant in Bukit Selarong, Kedah",yes
+q098,test,number,yes,What was SD Guthrie's yield per hectare in 2025?,18.95 MT/ha,sdguthrie_2025 p.19: Yield per Hectare (MT/ha): 18.95,yes
+q099,test,number,yes,What group revenue did SD Guthrie report for 2025?,RM20.895 billion,sdguthrie_2025 p.19: Group Revenue: RM20.895 billion,yes
+q100,test,narrative,yes,On what date is SD Guthrie's 23rd annual general meeting scheduled?,11 June 2026,sdguthrie_2025 p.44: AGM Date 11 JUNE 2026,yes
+q101,dev,number,yes,What final dividend per share did SD Guthrie announce for 2025?,10.35 sen,sdguthrie_2025 p.44: Final single tier dividend of 10.35 sen per ordinary share,no
+q102,test,narrative,yes,What workforce problem does SD Guthrie describe under people risk?,Labour shortages and worker repatriation,sdguthrie_2025 p.30: Labour shortages and ongoing worker repatriation have resulted in a higher proportion of newly recruited workers,yes
+q103,dev,narrative,yes,Which biodiesel blend did Indonesia announce it would proceed with in 2026?,B50,sdguthrie_2025 p.25: Indonesia has announced its intention to proceed with B50 biodiesel mix in 2026,no
+q104,dev,number,yes,What total capital expenditure did SD Guthrie report for 2025?,RM2.056 billion,sdguthrie_2025 p.19: Total CAPEX: RM2.056 billion,no
+q105,dev,name_role,yes,Who chairs SD Guthrie's board?,Tan Sri Dr Nik Norzrul Thani Nik Hassan Thani,sdguthrie_2025 p.69: Tan Sri Dr Nik Norzrul Thani Nik Hassan Thani Non-Independent Non-Executive Chairman,no
+q106,dev,name_role,yes,Who is SD Guthrie's Group Managing Director?,Mohd Haris Mohd Arshad,sdguthrie_2025 p.14: Mohd Haris Mohd Arshad Group Managing Director,no
+q107,test,name_role,yes,Which firm audits SD Guthrie?,PricewaterhouseCoopers PLT,sdguthrie_2025 p.69: AUDITORS PricewaterhouseCoopers PLT,yes
+q108,dev,number,yes,What is SD Guthrie's stock code on Bursa Malaysia?,5285,sdguthrie_2025 p.69: Stock Code : 5285,no
+q109,dev,relationship,yes,"What stake does SD Guthrie hold in the joint venture for the Bukit Pelandok industrial park, and who are the partners?","30%, with Eco World Development Group and NS Corporation",sdguthrie_2025 p.56: A 30% stake in a joint venture with Eco World Development Group and NS Corporation,no
+q110,dev,relationship,yes,What ownership split does SD Guthrie have with Sime Darby Property in the Carey Island industrial hub joint venture?,50:50,sdguthrie_2025 p.56: A 50:50 joint venture with Sime Darby Property,no
+q111,test,relationship,yes,"What stake does SD Guthrie hold in the Eco Business Park 8 joint venture, and with which partners?","45%, with Eco World Development Group and Permodalan Darul Ta'zim",sdguthrie_2025 p.56: A 45% stake in a joint venture with Eco World Development Group and Permodalan Darul Ta'zim,yes
+q112,test,comparison,yes,"Which has the larger total planted area, KLK or IOI?","KLK (301,090 ha vs 172,459 ha)","klk_2025 p.29: TOTAL PLANTED AREA 301,090 ha || ioi_2025 p.70: total planted area (including subsidiary companies) stands at 172,459 hectares",yes
+q113,dev,comparison,yes,"Which reported higher revenue for its latest financial year, KLK or IOI?",KLK (RM25.02 billion vs RM11.33 billion),klk_2025 p.4: REVENUE FY2025 RM25.02 billion || ioi_2025 p.14: Revenue RM11.33 billion,yes
+q114,dev,comparison,yes,"Which operates more palm oil mills, KLK or SD Guthrie?",SD Guthrie (63 vs 34),klk_2025 p.28: 34 of KLK's own palm oil mills || sdguthrie_2025 p.2: Palm oil mills 63,yes
+q115,dev,comparison,yes,"Which declared the higher dividend per share, KLK or SD Guthrie?",KLK (60 sen vs 18.10 sen),klk_2025 p.4: DIVIDEND PER SHARE FY2025 60 SEN || sdguthrie_2025 p.34: total dividend per share of 18.10 sen,yes
+q116,test,comparison,yes,"Which reported the higher FFB yield per mature hectare in FY2025, KLK or IOI?",KLK (21.12 vs 20.49 MT/ha),klk_2025 p.36: FFB yield increased to 21.12 mt/ha || ioi_2025 p.66: FFB yield per mature hectare (MT/Ha) 20.49,yes
+q117,test,comparison,yes,"Which earned more profit attributable to owners in its latest year, KLK or IOI?","IOI (RM1,520.6 million vs RM817.3 million)","klk_2025 p.4: PROFIT ATTRIBUTABLE TO EQUITY HOLDERS FY2025 RM817.3 million || ioi_2025 p.62: Profit attributable to owners of the parent 1,520.6",yes
+q118,dev,comparison,yes,"Which has the larger landbank, SD Guthrie or KLK?","SD Guthrie (703,115 ha vs 355,828 ha)","sdguthrie_2025 p.2: Landbank 703,115 hectares || klk_2025 p.28: a landbank of 355,828 hectares",yes
+q119,dev,comparison,yes,"Which two of the three companies share the same external auditor, and who is it?","KLK and IOI, both audited by BDO PLT",klk_2025 p.2: AUDITORS BDO PLT || ioi_2025 p.88: AUDITORS BDO PLT || sdguthrie_2025 p.69: AUDITORS PricewaterhouseCoopers PLT,yes
+q120,test,comparison,yes,How do the financial year-ends of IOI and SD Guthrie differ?,IOI ends 30 June; SD Guthrie ends 31 December,ioi_2025 p.67: Financial Year End 30 June 2025 || sdguthrie_2025 p.34: as of 31 December 2025,yes
+q121,dev,comparison,yes,"Which non-Malaysian country do the plantation operations of KLK, IOI and SD Guthrie all have in common?",Indonesia,"klk_2025 p.28: Indonesia (Sumatra, Belitung Island and Kalimantan) || ioi_2025 p.8: Our plantation business covers Malaysia and Indonesia || sdguthrie_2025 p.48: across Malaysia, Indonesia, Papua New Guinea (PNG), and Solomon Islands (SI)",yes
+q122,test,unanswerable,no,How many hectares of oil palm does IOI have in Liberia?,Not stated in the reports,ABSENT[ioi_2025]: liberia,yes
+q123,dev,unanswerable,no,How many palm oil mills does KLK operate in Vietnam?,Not stated in the reports,ABSENT[klk_2025]: vietnam,yes
+q124,test,unanswerable,no,Who is the Chief Technology Officer of KLK?,Not stated in the reports,ABSENT[klk_2025]: chief technology officer,yes
+q125,dev,unanswerable,no,How much plantation land does SD Guthrie hold in Argentina?,Not stated in the reports,ABSENT[sdguthrie_2025]: argentina,yes
+q126,dev,unanswerable,no,What nuclear power investments has IOI made?,Not stated in the reports,ABSENT[ioi_2025]: nuclear,yes
+q127,dev,unanswerable,no,How much bitcoin does KLK hold on its balance sheet?,Not stated in the reports,ABSENT[klk_2025]: bitcoin,yes
+q128,test,unanswerable,no,How many hectares of cocoa plantation does SD Guthrie own?,Not stated in the reports,ABSENT[sdguthrie_2025]: cocoa plantation,yes
+q129,dev,unanswerable,no,How many hectares does KLK plant in Thailand?,Not stated in the reports,ABSENT[klk_2025]: thailand,yes
+q130,dev,unanswerable,no,How many hectares does KLK plant in Ghana?,Not stated in the reports,ABSENT[klk_2025]: ghana,yes
+q131,test,unanswerable,no,What net profit did SD Guthrie earn for the year ending 31 December 2026?,Not stated in the reports,ABSENT[sdguthrie_2025]: 2026 net profit,yes

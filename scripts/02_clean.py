@@ -1,11 +1,17 @@
-import json
+"""Step 2. PDF -> cleaned, page-numbered records (data/parsed_clean/*.json).
+
+Splits two-page spreads, finds each page's PRINTED number by letting every page vote on the offset between
+the number seen at its edge and its running index, drops front matter / financial statements notes etc.
+(KEEP ranges come from each report's contents page) and removes repeated navigation text.
+"""
+import json, sys
 from collections import Counter
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import pymupdf
+from plantrag import config
 
-DATA_DIR = Path("/content/drive/MyDrive/plantation-rag/data")
-RAW = DATA_DIR / "raw"
-OUT = DATA_DIR / "parsed_clean"
+RAW, OUT = config.RAW, config.CLEAN
 OUT.mkdir(parents=True, exist_ok=True)
 
 # printed-page ranges worth keeping, taken from each report's contents page

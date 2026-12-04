@@ -1,0 +1,91 @@
+id,split,category,n_evidence,rank_any,rank_all,question
+q001,dev,number,1,1,1,What share of KLK's oil palm planted area is located in Indonesia?
+q002,dev,number,1,4,4,How large is the total plantation landbank of KLK?
+q003,dev,number,1,1,1,How many of its own palm oil mills does KLK use to process fresh fruit bunches?
+q004,dev,number,1,6,6,What was the weighted average age of KLK's palms in FY2025?
+q005,dev,number,1,3,3,What revenue did KLK record for its 2025 financial year?
+q006,dev,number,1,1,1,How much profit was attributable to KLK's equity holders in FY2025?
+q007,dev,number,1,1,1,What dividend per share did KLK declare for FY2025?
+q008,dev,number,1,8,8,How much of KLK's planted area is made up of older palms?
+q009,dev,number,1,1,1,How many power-generating biogas plants does KLK currently run at its mills?
+q010,dev,name_role,1,89,89,Which firm is KLK's external auditor?
+q011,dev,name_role,1,8,8,Who holds the executive chairman role at KLK?
+q012,dev,relationship,1,7,7,"How is KLK's Executive Chairman related to its Chief Operating Officer, Lee Jia Zhang?"
+q013,dev,other,1,3,3,In what year did KLK start out as a plantation company?
+q014,dev,other,1,1,1,"Where is KLK's 1,500-acre freehold industrial park located?"
+q015,dev,other,1,1,1,On what date is KLK's 53rd annual general meeting scheduled?
+q016,dev,number,1,3,3,Roughly how many people does IOI employ?
+q017,dev,number,1,1,1,How many estates and palm oil mills does IOI have across Malaysia and Indonesia?
+q018,dev,number,1,4,4,What revenue did IOI report for FY2025?
+q019,dev,number,1,3,3,What was IOI's FFB yield per mature hectare in FY2025?
+q020,dev,number,1,6,6,What total dividend per share did IOI declare for FY2025?
+q021,dev,number,1,1,1,How many hectares and mills across IOI's Malaysian and Indonesian operations hold RSPO certification?
+q022,dev,number,1,9,9,By which year does IOI aim to reach net zero?
+q023,dev,number,1,1,1,What is IOI Corporation's stock code on Bursa Malaysia?
+q024,dev,name_role,1,3,3,Who chairs the board of IOI Corporation?
+q025,dev,name_role,1,2,2,Who is IOI's Group Managing Director and Chief Executive?
+q026,dev,name_role,1,,,Who chairs the IOI Audit and Risk Management Committee?
+q027,dev,name_role,1,65,65,Which firm audits IOI Corporation?
+q028,dev,number,1,40,40,How much land does SD Guthrie hold in its landbank?
+q029,dev,number,1,16,16,How many palm oil mills does SD Guthrie operate?
+q030,dev,number,1,44,44,In how many countries does SD Guthrie operate?
+q031,dev,number,1,1,1,What net profit did SD Guthrie report for 2025?
+q032,dev,number,1,2,2,What total dividend per share did SD Guthrie pay for FY2025?
+q033,dev,number,1,1,1,What was SD Guthrie's net debt-to-equity ratio at the end of 2025?
+q034,dev,number,1,1,1,What proportion of SD Guthrie's Group PBIT did upstream operations contribute?
+q035,dev,number,1,1,1,What was SD Guthrie's average oil extraction rate in 2025?
+q036,dev,number,1,2,2,What score did SD Guthrie get in the 2025 SPOTT palm oil assessment?
+q037,dev,number,1,2,2,How big was the sustainability-linked sukuk SD Guthrie issued in November?
+q038,dev,relationship,1,3,3,What equity stake does SD Guthrie hold in the joint venture that bought the Eco Business Park 7 land?
+q039,dev,relationship,1,2,2,What equity interest did SD Guthrie International buy in Netherlands-based Marvesa Supply Chain Services?
+q040,dev,other,1,1,1,What profit did SD Guthrie's industrial development segment book from selling land to Eco Business Park 7?
+q041,dev,other,1,7,7,How much land will SD Guthrie and Sime Darby Property jointly develop on Carey Island?
+q042,dev,other,1,3,3,What target capacity is the solar collaboration between SD Guthrie and Gamuda Energy aiming for?
+q043,dev,number,1,1,1,How many hectares of oil palm does KLK have planted in Indonesia?
+q044,dev,narrative,1,1,1,Which Swedish company is KLK's partner in the new specialty refinery in Pasir Gudang?
+q046,dev,number,1,4,4,In which year are operations at KLK's Pasir Gudang specialty refinery slated to begin?
+q047,dev,narrative,1,2,2,Which carmaker's first Malaysian assembly plant will be located in the KLK TechPark?
+q048,dev,number,1,38,38,By which year does KLK aim for net-zero emissions?
+q049,dev,narrative,1,1,1,"To what date has the EU Deforestation Regulation been postponed, according to KLK?"
+q050,dev,number,1,4,4,For how many product groups did KLK complete product carbon footprints in FY2025?
+q053,dev,number,1,20,20,What non-cash loss did KLK book from its associate Synthomer plc?
+q054,dev,number,1,2,2,How many hectares of arable land do KLK's Western Australian farming operations cover?
+q055,dev,narrative,1,1,1,Which space-agency laboratory is KLK working with on radar-satellite soil and plant moisture estimation?
+q056,dev,number,1,1,1,What percentage of KLK's estates in Indonesia are RSPO-certified?
+q060,dev,narrative,1,4,4,Under which brand did KLK unify its pharmaceutical business in Europe?
+q061,dev,narrative,1,8,8,What are the four pillars of KLK's sustainability framework?
+q062,dev,narrative,1,2,2,What is KLK's joint venture with Alami Commodities called?
+q064,dev,name_role,1,12,12,Who is KLK's Chief Operating Officer?
+q065,dev,name_role,1,2,2,Who is KLK's Senior Independent Non-Executive Director?
+q066,dev,narrative,1,1,1,What is IOI's stated vision?
+q068,dev,number,1,5,5,To how many countries does IOI export?
+q069,dev,narrative,1,1,1,Which sustainability index is IOI a constituent of?
+q070,dev,number,1,3,3,What is IOI's total planted area including subsidiaries?
+q071,dev,number,1,2,2,What is the weighted average age of IOI's oil palm?
+q072,dev,number,1,6,6,What profit attributable to owners of the parent did IOI report for FY2025?
+q073,dev,number,1,74,74,What was IOI's average CPO selling price in FY2025?
+q074,dev,narrative,1,1,1,Where are IOI's two wholly-owned refineries in Malaysia located?
+q075,dev,number,1,7,7,What is the combined annual processing capacity of IOI's two refineries?
+q076,dev,number,1,1,1,What is IOI's combined annual oleochemical capacity?
+q077,dev,narrative,1,2,2,What labour-related challenge did IOI cite as hurting FFB and oil yields in FY2025?
+q078,dev,narrative,1,5,5,What did IOI establish as the first of its kind in Southeast Asia?
+q081,dev,number,1,1,1,What operating cash flow did IOI generate in FY2025?
+q083,dev,number,1,1,1,By how much did IOI's plantation segment profit rise in FY2025?
+q090,dev,number,1,14,14,Roughly how many employees does SD Guthrie have worldwide?
+q092,dev,narrative,1,2,2,In which countries does SD Guthrie's upstream business operate?
+q094,dev,number,1,1,1,What combined refining capacity does SD Guthrie International have?
+q096,dev,number,1,1,1,How much higher a yield did GenomeSelect-planted fields achieve than fields planted with calix600?
+q101,dev,number,1,4,4,What final dividend per share did SD Guthrie announce for 2025?
+q103,dev,narrative,1,1,1,Which biodiesel blend did Indonesia announce it would proceed with in 2026?
+q104,dev,number,1,6,6,What total capital expenditure did SD Guthrie report for 2025?
+q105,dev,name_role,1,,,Who chairs SD Guthrie's board?
+q106,dev,name_role,1,2,2,Who is SD Guthrie's Group Managing Director?
+q108,dev,number,1,2,2,What is SD Guthrie's stock code on Bursa Malaysia?
+q109,dev,relationship,1,1,1,"What stake does SD Guthrie hold in the joint venture for the Bukit Pelandok industrial park, and who are the partners?"
+q110,dev,relationship,1,1,1,What ownership split does SD Guthrie have with Sime Darby Property in the Carey Island industrial hub joint venture?
+q113,dev,comparison,2,9,109,"Which reported higher revenue for its latest financial year, KLK or IOI?"
+q114,dev,comparison,2,16,87,"Which operates more palm oil mills, KLK or SD Guthrie?"
+q115,dev,comparison,2,1,3,"Which declared the higher dividend per share, KLK or SD Guthrie?"
+q118,dev,comparison,2,42,79,"Which has the larger landbank, SD Guthrie or KLK?"
+q119,dev,comparison,3,69,,"Which two of the three companies share the same external auditor, and who is it?"
+q121,dev,comparison,3,1,88,"Which non-Malaysian country do the plantation operations of KLK, IOI and SD Guthrie all have in common?"

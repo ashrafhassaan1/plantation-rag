@@ -1,0 +1,43 @@
+id,company,category,question,answer,pages,evidence
+q001,klk_2025,number,What share of KLK's oil palm planted area is located in Indonesia?,57%,28,57% of the oil palm planted area is in Indonesia
+q002,klk_2025,number,How large is the total plantation landbank of KLK?,"355,828 hectares",28,"a landbank of 355,828 hectares"
+q003,klk_2025,number,How many of its own palm oil mills does KLK use to process fresh fruit bunches?,34,28,34 of KLK's own palm oil mills
+q004,klk_2025,number,What was the weighted average age of the Group's palms in FY2025?,13.9 years,37,weighted average age of palms stood at 13.9 years
+q005,klk_2025,number,What revenue did KLK record for its 2025 financial year?,RM25.02 billion,4,REVENUE FY2025 RM25.02 billion
+q006,klk_2025,number,How much profit was attributable to KLK's equity holders in FY2025?,RM817.3 million,4,PROFIT ATTRIBUTABLE TO EQUITY HOLDERS FY2025 RM817.3 million
+q007,klk_2025,number,What dividend per share did KLK declare for FY2025?,60 sen,4,DIVIDEND PER SHARE FY2025 60 SEN
+q008,klk_2025,number,How much of KLK's planted area is made up of older palms?,"79,505 hectares (27%)",37,"79,505 hectares (27%) classified as older palms"
+q009,klk_2025,number,How many power-generating biogas plants does KLK currently run at its mills?,10,28,We currently have 10 power generating biogas power plants
+q010,klk_2025,name_role,Which firm is KLK's external auditor?,BDO PLT,2,AUDITORS BDO PLT
+q011,klk_2025,name_role,Who holds the executive chairman role at KLK?,Tan Sri Dato' Seri Lee Oi Hian,2;12;17;20,TAN SRI DATO’ SERI LEE OI HIAN Executive Chairman
+q012,klk_2025,relationship,"How is KLK's Executive Chairman related to its Chief Operating Officer, Lee Jia Zhang?",He is Lee Jia Zhang's father,12,the father of Mr. Lee Jia Zhang
+q013,klk_2025,other,In what year did KLK start out as a plantation company?,1906,5,started as a plantation company in 1906
+q014,klk_2025,other,"Where is KLK's 1,500-acre freehold industrial park located?","Tanjong Malim, Perak",5;22,"1,500-acre freehold industrial park in Tanjong Malim, Perak"
+q015,klk_2025,other,On what date is KLK's 53rd annual general meeting scheduled?,Wednesday 25 February 2026,3,Wednesday 25 February 2026
+q016,ioi_2025,number,Roughly how many people does IOI employ?,"around 28,000",8,"Employing around 28,000 people"
+q017,ioi_2025,number,How many estates and palm oil mills does IOI have across Malaysia and Indonesia?,94 estates and 15 palm oil mills,9;70,"we have 94 estates, 15 palm oil mills"
+q018,ioi_2025,number,What revenue did IOI report for FY2025?,RM11.33 billion,14;20,Revenue RM11.33 billion
+q019,ioi_2025,number,What was IOI's FFB yield per mature hectare in FY2025?,20.49 MT/Ha,66;73,FFB yield per mature hectare (MT/Ha) 20.49
+q020,ioi_2025,number,What total dividend per share did IOI declare for FY2025?,10.5 sen,69,totaling 10.5 sen per ordinary share
+q021,ioi_2025,number,How many hectares and mills across IOI's Malaysian and Indonesian operations hold RSPO certification?,"197,698 hectares and 14 mills",15,"197,698 hectares and 14 mills"
+q022,ioi_2025,number,By which year does IOI aim to reach net zero?,2040,15;82,net zero goal by 2040
+q023,ioi_2025,number,What is IOI Corporation's stock code on Bursa Malaysia?,1961,88,STOCK CODE 1961
+q024,ioi_2025,name_role,Who chairs the board of IOI Corporation?,Tan Sri Peter Chin Fah Kui,18;21;88;89;154;263,Tan Sri Peter Chin Fah Kui Non-Independent Non-Executive Chairman
+q025,ioi_2025,name_role,Who is IOI's Group Managing Director and Chief Executive?,Dato' Lee Yeow Chor,22;27;88;89;94;154;263,DATO’ LEE YEOW CHOR Group Managing Director and Chief Executive
+q026,ioi_2025,name_role,Who chairs the IOI Audit and Risk Management Committee?,Dato' Kong Sooi Lin,88,AUDIT AND RISK MANAGEMENT COMMITTEE DATO’ KONG SOOI LIN (Chairman)
+q027,ioi_2025,name_role,Which firm audits IOI Corporation?,BDO PLT,88,AUDITORS BDO PLT
+q028,sdguthrie_2025,number,How much land does SD Guthrie hold in its landbank?,"703,115 hectares",2,"Landbank 703,115 hectares"
+q029,sdguthrie_2025,number,How many palm oil mills does SD Guthrie operate?,63,2,Palm oil mills 63
+q030,sdguthrie_2025,number,In how many countries does SD Guthrie operate?,12,2,Operations 12 countries
+q031,sdguthrie_2025,number,What net profit did SD Guthrie report for 2025?,RM2.503 billion,34;35,record net profit of RM2.503 billion
+q032,sdguthrie_2025,number,What total dividend per share did SD Guthrie pay for FY2025?,18.10 sen,34,total dividend per share of 18.10 sen
+q033,sdguthrie_2025,number,What was SD Guthrie's net debt-to-equity ratio at the end of 2025?,21.1%,34,net debt-to-equity (DE) ratio fell marginally to 21.1% as of 31 December 2025
+q034,sdguthrie_2025,number,What proportion of SD Guthrie's Group PBIT did upstream operations contribute?,73%,36,contributing to 73% of the Group’s PBIT
+q035,sdguthrie_2025,number,What was SD Guthrie's average oil extraction rate in 2025?,21.18%,36,increased by 0.21 percentage points to 21.18%
+q036,sdguthrie_2025,number,What score did SD Guthrie get in the 2025 SPOTT palm oil assessment?,97.5%,9,with an overall score of 97.5%
+q037,sdguthrie_2025,number,How big was the sustainability-linked sukuk SD Guthrie issued in November?,RM2.1 billion,5;34,largest sustainability-linked Sukuk of RM2.1 billion
+q038,sdguthrie_2025,relationship,What equity stake does SD Guthrie hold in the joint venture that bought the Eco Business Park 7 land?,30%,36,Guthrie holds a 30% equity stake in this joint venture
+q039,sdguthrie_2025,relationship,What equity interest did SD Guthrie International buy in Netherlands-based Marvesa Supply Chain Services?,48%,4,bought 48% equity interest in Netherlands-based Marvesa Supply Chain Services B.V.
+q040,sdguthrie_2025,other,What profit did SD Guthrie's industrial development segment book from selling land to Eco Business Park 7?,RM430 million,36,It reported profit of RM430 million from the sale of land
+q041,sdguthrie_2025,other,How much land will SD Guthrie and Sime Darby Property jointly develop on Carey Island?,"up to 2,000 acres",4;79,"to develop up to 2,000 acres of land in Carey Island"
+q042,sdguthrie_2025,other,What target capacity is the solar collaboration between SD Guthrie and Gamuda Energy aiming for?,1.2 GW,4,accumulated target capacity of 1.2 GW

@@ -1,0 +1,36 @@
+﻿id,category,answerable,question,expected,status,answer,citations,evidence_retrieved,evidence_cited_any,evidence_cited_all,problems,number_on_cited_page
+q045,narrative,yes,What is the name of the KLK and AAK joint venture company that will run the Pasir Gudang refinery?,Nura Speciality Oils and Fats Sdn. Bhd.,answered,Nura Speciality Oils and Fats Sdn. Bhd. (formerly known as KLK Nura Fats Sdn. Bhd.),klk_2025 p.46,yes,no,no,,
+q051,number,yes,About how many hectares of oil palm did KLK replant in FY2025?,"approximately 7,500 hectares",answered,"In FY2025, KLK replanted approximately 7,500 hectares of oil palm.",klk_2025 p.38,yes,yes,yes,,yes
+q052,number,yes,What average CPO price did KLK realise in FY2025?,"RM3,964 per mt",answered,"RM3,964/mt",klk_2025 p.22,yes,yes,yes,,yes
+q057,number,yes,What was KLK's FFB yield in FY2025 in tonnes per hectare?,21.12 mt/ha,answered,21.12 mt/ha,klk_2025 p.36,yes,yes,yes,,yes
+q058,number,yes,How many estates does KLK operate?,96,not_stated,Not stated in the reports,,no,,,,
+q059,number,yes,What was KLK's net debt to equity ratio in FY2025?,59.4%,answered,KLK's net debt-to-equity ratio at the end of the reporting period in FY2025 was 0.59 (or 59.4% for the Group).,klk_2025 p.239; klk_2025 p.25,no,no,no,,yes
+q063,narrative,yes,"Which countries does KLK's plantation landbank cover, other than Malaysia and Indonesia?",Liberia,answered,Liberia,klk_2025 p.5,yes,yes,yes,,
+q067,number,yes,"How many research and development centres does IOI have, in addition to its biotechnology centre?",four,answered,4 research and development centres,ioi_2025 p.70,yes,no,no,,yes
+q079,number,yes,What share of IOI's infield fleet was converted from diesel to electric-powered machinery?,40%,answered,40%,ioi_2025 p.14,yes,yes,yes,,yes
+q080,narrative,yes,On what date was IOI's 2025 annual general meeting held?,4 November 2025,answered,4 November 2025,ioi_2025 p.130,no,no,no,,yes
+q082,number,yes,How much FFB did IOI produce in FY2025?,2.84 million MT,answered,"2,839,583 MT",ioi_2025 p.65,yes,no,no,,no
+q084,number,yes,What was IOI's resource-based manufacturing segment profit in FY2025?,RM128.4 million,answered,RM128.4 million,ioi_2025 p.20,yes,no,no,,yes
+q085,name_role,yes,Who is IOI's Senior Independent Non-Executive Director?,Tan Sri Abdul Wahid bin Omar,answered,Tan Sri Abdul Wahid bin Omar (“Tan Sri Abdul Wahid”),ioi_2025 p.104,no,no,no,,
+q086,narrative,yes,What is SD Guthrie's purpose statement?,"Care to Nourish, Dare to Flourish",answered,"Care to Nourish, Dare to Flourish",sdguthrie_2025 p.12,yes,yes,yes,,
+q087,narrative,yes,What theme did SD Guthrie choose for its 2025 report?,Shaping What's Next,answered,Shaping What’s Next,sdguthrie_2025 p.12,yes,yes,yes,,
+q088,narrative,yes,What is the name of SD Guthrie's sustainability framework unveiled in 2024?,Beyond Zero,answered,“Beyond Zero”,sdguthrie_2025 p.13,yes,yes,yes,,
+q089,narrative,yes,Where did SD Guthrie commission its first utility-scale solar PV plant?,"Bukit Selarong, Kedah",answered,"Bukit Selarong, Kedah, Malaysia",sdguthrie_2025 p.13,yes,yes,yes,,
+q091,number,yes,What share of SD Guthrie's fresh fruit bunches comes from smallholders?,around 15%,answered,around 15%,sdguthrie_2025 p.23,yes,yes,yes,,yes
+q093,number,yes,How many biogas plants does SD Guthrie currently operate?,20,answered,"SD Guthrie currently operates 20 biogas plants (15 in Malaysia, two in Indonesia, and three in Papua New Guinea (PNG)).",sdguthrie_2025 p.57,yes,yes,yes,,yes
+q095,number,yes,About how many scientists are in SD Guthrie's global R&D team?,close to 200,answered,Close to 200 scientists,sdguthrie_2025 p.58,yes,yes,yes,,yes
+q097,number,yes,What is the capacity of SD Guthrie's solar plant in Bukit Selarong?,15 MWac,answered,15 MWac,sdguthrie_2025 p.57,yes,yes,yes,,yes
+q098,number,yes,What was SD Guthrie's yield per hectare in 2025?,18.95 MT/ha,answered,18.95 MT/ha,sdguthrie_2025 p.19,yes,yes,yes,,yes
+q099,number,yes,What group revenue did SD Guthrie report for 2025?,RM20.895 billion,answered,RM20.895 billion,sdguthrie_2025 p.19,yes,yes,yes,,yes
+q100,narrative,yes,On what date is SD Guthrie's 23rd annual general meeting scheduled?,11 June 2026,answered,11 JUNE 2026,sdguthrie_2025 p.44,yes,yes,yes,,yes
+q102,narrative,yes,What workforce problem does SD Guthrie describe under people risk?,Labour shortages and worker repatriation,answered,"Labour shortages and ongoing worker repatriation have resulted in a higher proportion of newly recruited workers across the Group’s operations. This may affect productivity and operational efficiency, as additional time is required to build workforce capability and operational proficiency.",sdguthrie_2025 p.30,yes,yes,yes,,
+q107,name_role,yes,Which firm audits SD Guthrie?,PricewaterhouseCoopers PLT,not_stated,Not stated in the reports,,no,,,,
+q111,relationship,yes,"What stake does SD Guthrie hold in the Eco Business Park 8 joint venture, and with which partners?","45%, with Eco World Development Group and Permodalan Darul Ta'zim",answered,"SD Guthrie (through its wholly owned subsidiary SD Guthrie Land Ventures Sdn. Bhd.) holds a 45% equity interest in Eco Business Park 8, in partnership with Eco World Development Group Berhad (EcoWorld) and Permodalan Darul Ta’zim Sdn Bhd (PDT), which holds a 10% stake.",sdguthrie_2025 p.147,yes,no,no,,yes
+q112,comparison,yes,"Which has the larger total planted area, KLK or IOI?","KLK (301,090 ha vs 172,459 ha)",answered,"KLK has the larger total planted area with 301,090 hectares, compared to IOI's total planted area of 172,459 hectares.",klk_2025 p.28; ioi_2025 p.70,yes,yes,yes,,yes
+q116,comparison,yes,"Which reported the higher FFB yield per mature hectare in FY2025, KLK or IOI?",KLK (21.12 vs 20.49 MT/ha),not_stated,Not stated in the reports,,yes,,,,
+q117,comparison,yes,"Which earned more profit attributable to owners in its latest year, KLK or IOI?","IOI (RM1,520.6 million vs RM817.3 million)",not_stated,Not stated in the reports,,yes,,,,
+q120,comparison,yes,How do the financial year-ends of IOI and SD Guthrie differ?,IOI ends 30 June; SD Guthrie ends 31 December,answered,"The provided passages do not state IOI's financial year-end, but indicate that SD Guthrie's financial year ended on 31 December 2025.",sdguthrie_2025 p.220,no,no,no,,yes
+q122,unanswerable,no,How many hectares of oil palm does IOI have in Liberia?,Not stated in the reports,not_stated,Not stated in the reports,,,,,,
+q124,unanswerable,no,Who is the Chief Technology Officer of KLK?,Not stated in the reports,not_stated,Not stated in the reports,,,,,,
+q128,unanswerable,no,How many hectares of cocoa plantation does SD Guthrie own?,Not stated in the reports,not_stated,Not stated in the reports,,,,,,
+q131,unanswerable,no,What net profit did SD Guthrie earn for the year ending 31 December 2026?,Not stated in the reports,not_stated,Not stated in the reports,,,,,,

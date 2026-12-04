@@ -1,5 +1,8 @@
 pymupdf
 sentence-transformers
 chromadb
+rank_bm25
+numpy
+pytest
 python-dotenv
 google-genai

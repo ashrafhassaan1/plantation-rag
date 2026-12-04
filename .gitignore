@@ -1,15 +1,18 @@
-# secrets - never upload these
 .env
-
-# data and generated files (too big, and the reports are not mine to redistribute)
+.venv/
+__pycache__/
+.pytest_cache/
+# data is derived from the companies' annual reports: not redistributed, rebuild it with the scripts
 data/
+*.npy
+# zip downloads (for example the data folder from Drive) must never be uploaded
+*.zip
+
+# also never upload
+CLAUDE.md
 *.pdf
 *.json
 chroma/
 cache/
-
-# python junk
-.venv/
-__pycache__/
 *.pyc
 .ipynb_checkpoints/

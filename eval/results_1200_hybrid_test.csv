@@ -1,0 +1,32 @@
+id,split,category,n_evidence,rank_any,rank_all,question
+q045,test,narrative,1,2,2,What is the name of the KLK and AAK joint venture company that will run the Pasir Gudang refinery?
+q051,test,number,1,2,2,About how many hectares of oil palm did KLK replant in FY2025?
+q052,test,number,1,1,1,What average CPO price did KLK realise in FY2025?
+q057,test,number,1,1,1,What was KLK's FFB yield in FY2025 in tonnes per hectare?
+q058,test,number,1,,,How many estates does KLK operate?
+q059,test,number,1,61,61,What was KLK's net debt to equity ratio in FY2025?
+q063,test,narrative,1,1,1,"Which countries does KLK's plantation landbank cover, other than Malaysia and Indonesia?"
+q067,test,number,1,6,6,"How many research and development centres does IOI have, in addition to its biotechnology centre?"
+q079,test,number,1,1,1,What share of IOI's infield fleet was converted from diesel to electric-powered machinery?
+q080,test,narrative,1,69,69,On what date was IOI's 2025 annual general meeting held?
+q082,test,number,1,7,7,How much FFB did IOI produce in FY2025?
+q084,test,number,1,3,3,What was IOI's resource-based manufacturing segment profit in FY2025?
+q085,test,name_role,1,12,12,Who is IOI's Senior Independent Non-Executive Director?
+q086,test,narrative,1,9,9,What is SD Guthrie's purpose statement?
+q087,test,narrative,1,2,2,What theme did SD Guthrie choose for its 2025 report?
+q088,test,narrative,1,1,1,What is the name of SD Guthrie's sustainability framework unveiled in 2024?
+q089,test,narrative,1,2,2,Where did SD Guthrie commission its first utility-scale solar PV plant?
+q091,test,number,1,1,1,What share of SD Guthrie's fresh fruit bunches comes from smallholders?
+q093,test,number,1,1,1,How many biogas plants does SD Guthrie currently operate?
+q095,test,number,1,1,1,About how many scientists are in SD Guthrie's global R&D team?
+q097,test,number,1,1,1,What is the capacity of SD Guthrie's solar plant in Bukit Selarong?
+q098,test,number,1,1,1,What was SD Guthrie's yield per hectare in 2025?
+q099,test,number,1,9,9,What group revenue did SD Guthrie report for 2025?
+q100,test,narrative,1,4,4,On what date is SD Guthrie's 23rd annual general meeting scheduled?
+q102,test,narrative,1,7,7,What workforce problem does SD Guthrie describe under people risk?
+q107,test,name_role,1,,,Which firm audits SD Guthrie?
+q111,test,relationship,1,2,2,"What stake does SD Guthrie hold in the Eco Business Park 8 joint venture, and with which partners?"
+q112,test,comparison,2,4,5,"Which has the larger total planted area, KLK or IOI?"
+q116,test,comparison,2,1,11,"Which reported the higher FFB yield per mature hectare in FY2025, KLK or IOI?"
+q117,test,comparison,2,2,12,"Which earned more profit attributable to owners in its latest year, KLK or IOI?"
+q120,test,comparison,2,30,,How do the financial year-ends of IOI and SD Guthrie differ?

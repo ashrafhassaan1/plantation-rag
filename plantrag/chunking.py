@@ -1,11 +1,6 @@
+"""Turn cleaned page records into overlapping text chunks that remember their printed page numbers."""
 import json
-import sys
 from pathlib import Path
-
-DATA_DIR = Path("/content/drive/MyDrive/plantation-rag/data")
-CLEAN = DATA_DIR / "parsed_clean"
-CHUNKS = DATA_DIR / "chunks"
-CHUNKS.mkdir(parents=True, exist_ok=True)
 
 
 def chunk_company(records, target=1200, overlap=150):
@@ -19,8 +14,8 @@ def chunk_company(records, target=1200, overlap=150):
         text = "\n".join(line for _, line in buf).strip()
         if fresh and len(text) >= 50:
             pages = [p for p, _ in buf]
-            chunks.append({"company": company, "page_start": min(pages),
-                           "page_end": max(pages), "text": text})
+            chunks.append({"company": company, "page_start": min(pages), "page_end": max(pages), "text": text,
+                           "line_pages": pages})  # the printed page of each line of `text`, in order
 
     for r in records:
         if not r["keep"]:
@@ -39,7 +34,7 @@ def chunk_company(records, target=1200, overlap=150):
             if size() >= target:
                 flush()
                 tail, s = [], 0
-                for item in reversed(buf):       # keep the last ~overlap characters
+                for item in reversed(buf):       # keep the last ~overlap characters as the next chunk's start
                     tail.insert(0, item)
                     s += len(item[1]) + 1
                     if s >= overlap:
@@ -51,15 +46,12 @@ def chunk_company(records, target=1200, overlap=150):
     return chunks
 
 
-if __name__ == "__main__":
-    target = int(sys.argv[1]) if len(sys.argv) > 1 else 1200
-    all_chunks = []
-    for f in sorted(CLEAN.glob("*.json")):
-        records = json.load(open(f))
-        cs = chunk_company(records, target=target)
-        avg = sum(len(c["text"]) for c in cs) // max(len(cs), 1)
-        print(f"{f.stem}: {len(cs)} chunks, average {avg} characters")
-        all_chunks += cs
-    out = CHUNKS / f"chunks_{target}.json"
-    out.write_text(json.dumps(all_chunks, ensure_ascii=False, indent=1), encoding="utf-8")
-    print("saved", out, "| total chunks:", len(all_chunks))
+def chunk_all(clean_dir: Path, target=1200):
+    out = []
+    for f in sorted(Path(clean_dir).glob("*.json")):
+        out += chunk_company(json.load(open(f, encoding="utf-8")), target=target)
+    return out
+
+
+def load_chunks(chunks_dir: Path, size=1200):
+    return json.load(open(Path(chunks_dir) / f"chunks_{size}.json", encoding="utf-8"))
