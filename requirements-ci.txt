@@ -1,0 +1,5 @@
+# the small set of packages the tests and the metric gate need (no torch, no data, no API key)
+numpy
+rank_bm25
+pytest
+python-dotenv

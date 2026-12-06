@@ -1,5 +1,7 @@
 # plantation-rag
 
+![CI](https://github.com/ashrafhassaan1/plantation-rag/actions/workflows/ci.yml/badge.svg)
+
 Question answering over three Malaysian plantation annual reports (KLK, IOI, SD Guthrie, FY2025), where every
 choice is **measured** on a golden set checked against the PDFs instead of guessed. Answers carry page citations, and the
 system is told to say "not stated in the reports" when the reports don't contain the answer.
@@ -44,7 +46,7 @@ PDF ──01_parse──▶ pages ──02_clean──▶ cleaned pages with PRI
 - [ ] Comparison questions (future work; the main measured weakness)
 - [ ] Fix known retrieval weak spots (corporate-information pages, infographic pages)
 - [ ] LLM judge calibrated against hand labels (Cohen's kappa)
-- [ ] CI gate (pytest + GitHub Actions: fail if a metric drops)
+- [x] CI gate (GitHub Actions: tests, plus a gate that fails if the committed results drop or the README drifts from them). It checks the saved result files; it does not re-run retrieval or the LLM, because the report data is not in the repo.
 - [ ] Neo4j knowledge-graph layer and a multi-hop question set
 - [x] Results written up in this README
 - [ ] Demo web page; resume bullets from measured numbers only
@@ -137,6 +139,7 @@ plantrag/            the code (config, chunking, retrieval, scoring, golden-set 
 scripts/             the steps above, plus validate_golden.py and evaluate.py
 eval/                golden_set_v2.csv (the 131 questions), results_*.csv, golden_set_v1_42.csv (the first 42)
 tests/               pytest (56 tests; the report-text check skips if data/ is missing)
+scripts/check_metrics.py + eval/expected_metrics.json  the CI gate
 experiments_legacy/  the earlier one-off experiments on the first 42 questions (kept for the record)
 NOTES.md             decisions, findings and mistakes, in order
 data/                NOT in git (derived from the annual reports): raw PDFs, parsed text, chunks, embeddings

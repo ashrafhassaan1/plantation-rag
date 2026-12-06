@@ -16,3 +16,6 @@ chroma/
 cache/
 *.pyc
 .ipynb_checkpoints/
+
+# the CI gate's minimum numbers must be tracked
+!eval/expected_metrics.json

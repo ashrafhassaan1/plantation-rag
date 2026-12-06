@@ -1,0 +1,6 @@
+{
+  "_note": "The lowest numbers we accept. CI fails if a committed result file gives less. Raise them only when the system genuinely improves, and say why in NOTES.md.",
+  "dev":  {"retrieval_R@10": 0.83, "retrieval_MRR": 0.52, "answers_correct": 84, "unanswerable_refused": 6, "number_on_cited_page": 60},
+  "test": {"retrieval_R@10": 0.81, "retrieval_MRR": 0.51, "answers_correct": 26, "unanswerable_refused": 4, "number_on_cited_page": 18},
+  "readme_must_contain": ["84 / 90", "26 / 31", "6 / 6", "4 / 4", "0.83 / 0.52", "0.81 / 0.51"]
+}
