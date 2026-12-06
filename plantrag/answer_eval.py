@@ -83,6 +83,13 @@ def verdict(record, labels):
     return {"yes": "correct", "no": "wrong", None: "pending"}[label]
 
 
+def to_grade(records):
+    """The answers a person (or a judge) must grade: answerable question, an answer was given, and it is not
+    an exact match. Refusals and invalid replies are decided by their status, so they are never graded."""
+    return [r for r in records if r["answerable"] == "yes" and r["status"] == "answered"
+            and simplify(r["answer"]) != simplify(r["expected"])]
+
+
 def summarise(records, labels):
     yes = [r for r in records if r["answerable"] == "yes"]
     no = [r for r in records if r["answerable"] == "no"]
