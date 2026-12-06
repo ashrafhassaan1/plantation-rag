@@ -35,6 +35,25 @@ def gemini_call(prompt, model, temperature):
     return response.text
 
 
+def groq_call(prompt, model, temperature):
+    """Ask a model on Groq (free tier, used for the judge). Groq speaks the OpenAI chat format, so plain HTTP is enough
+    and no extra package is needed. An HTTP error keeps its status in error.code, so 429 is retried like Gemini's."""
+    import urllib.request
+
+    from dotenv import load_dotenv
+
+    load_dotenv(config.ROOT / ".env", encoding="utf-8-sig")
+    key = os.environ.get("GROQ_API_KEY")
+    if not key:
+        raise RuntimeError("GROQ_API_KEY is not set. Put it in the .env file in the project folder.")
+    body = json.dumps({"model": model, "temperature": temperature,
+                       "messages": [{"role": "user", "content": prompt}]}).encode("utf-8")
+    request = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions", data=body, method="POST",
+                                     headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+    with urllib.request.urlopen(request, timeout=60) as response:
+        return json.loads(response.read().decode("utf-8"))["choices"][0]["message"]["content"]
+
+
 def cache_key(prompt, model, temperature):
     """A fingerprint of the request: change any part and you get a different one."""
     request = json.dumps({"model": model, "prompt": prompt, "temperature": float(temperature)}, sort_keys=True)

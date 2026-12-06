@@ -8,6 +8,7 @@ Writes, in eval/calibration/:
   <setup>_sheet.csv   what you label: cal_id, question, expected, answer, and an empty "correct" column (yes / no)
   <setup>_key.csv     everything else (question id, tune/heldout split, status, citations). Do not open it before labelling.
 It refuses to overwrite an existing sheet, so labels already written in it are never lost.
+An answer already on an earlier sheet (same question, same answer text) is skipped, so nothing is labelled twice.
 
 These answers are deliberately bad. They are NOT results to quote.
 """
@@ -18,8 +19,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from plantrag import config
-from plantrag.answer_eval import write_csv
-from plantrag.calibration import answer_all, assign_splits, make_sheet_and_key
+from plantrag.answer_eval import read_csv, write_csv
+from plantrag.calibration import answer_all, assign_splits, drop_seen, make_sheet_and_key
 from plantrag.chunking import load_chunks
 from plantrag.retrieval import Retriever
 from plantrag.scoring import load_golden
@@ -44,7 +45,10 @@ try:
 except Exception as error:
     sys.exit(f"\nStopped: {error}\nNothing was saved. Finished replies are cached, so running again continues.")
 
-sheet, key = make_sheet_and_key(records, splits)
+# answers already on an earlier sheet (from another setup) are not labelled again
+seen = {(k["question_id"], k["answer"]) for path in out_dir.glob("*_key.csv") for k in read_csv(path)}
+new = drop_seen(records, seen)
+sheet, key = make_sheet_and_key(new, splits)
 out_dir.mkdir(parents=True, exist_ok=True)
 if sheet:
     write_csv(sheet_path, sheet)
@@ -54,6 +58,7 @@ status = Counter(r["status"] for r in records)
 by_split = Counter(k["split"] for k in key)
 print(f"\nmodel {config.LLM_MODEL} | {setup} | dev | {len(records)} answerable questions")
 print(f"  answered {status['answered']}, refused {status['not_stated']}, invalid {status['invalid']}")
+print(f"  already on an earlier sheet (skipped): {status['answered'] - sum(r['status'] == 'answered' for r in new)}")
 print(f"  on the sheet: {len(sheet)} (tune {by_split['tune']}, heldout {by_split['heldout']})")
 print(f"saved {sheet_path}\n      {key_path}" if sheet else "Nothing answered, so nothing was saved.")
 print("\nThese answers come from a deliberately weaker setup. They are NOT results to quote.")

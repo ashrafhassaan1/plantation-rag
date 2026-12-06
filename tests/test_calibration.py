@@ -1,7 +1,7 @@
 """Tests for plantrag.calibration using a fake model and a fake search (no internet, no data)."""
 import json
 
-from plantrag.calibration import answer_all, assign_splits, make_sheet_and_key
+from plantrag.calibration import answer_all, assign_splits, drop_seen, make_sheet_and_key
 
 CHUNKS = [{"id": "klk_0", "company": "klk_2025", "page_start": 28, "page_end": 28, "text": "355,828 hectares"}]
 ROWS = [{"id": f"q{n:03}", "category": "number", "question": f"Question {n}?", "answer": f"{n} ha"}
@@ -57,3 +57,11 @@ def test_sheet_order_is_shuffled_but_repeatable():
     sheet_b, _ = make_sheet_and_key(records, splits)
     assert sheet_a == sheet_b
     assert [k["question_id"] for k in key_a] != sorted(k["question_id"] for k in key_a)
+
+
+def test_answers_already_labelled_are_not_put_on_a_new_sheet():
+    records = answer_all(ROWS, FakeRetriever(), k=1, setup="dense_top1", ask=fake_ask)
+    seen = {("q001", "about 1 ha"), ("q003", "a different answer")}
+    kept = drop_seen(records, seen)
+    assert "q001" not in {r["question_id"] for r in kept}      # same question, same answer: skipped
+    assert "q003" in {r["question_id"] for r in kept}          # same question, new answer: kept

@@ -47,6 +47,15 @@ def answer_all(rows, retriever, *, k, setup, ask=None):
     return records
 
 
+def drop_seen(records, seen):
+    """Leave out answers already on an earlier sheet: same question and exactly the same answer text.
+
+    Different weak setups often give the same answer. Labelling it twice wastes time and would count it twice
+    in the agreement score. `seen` is a set of (question id, answer) pairs from the earlier key files.
+    """
+    return [r for r in records if (r["question_id"], r["answer"]) not in seen]
+
+
 def make_sheet_and_key(records, splits, seed=SEED):
     """(sheet rows, key rows). Only answered records get a cal_id; the order is shuffled so it hints at nothing."""
     answered = [r for r in records if r["status"] == "answered"]
