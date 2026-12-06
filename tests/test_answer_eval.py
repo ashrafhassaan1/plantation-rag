@@ -3,7 +3,8 @@ import json
 
 import pytest
 
-from plantrag.answer_eval import evaluate_row, load_labels, number_on_cited_page, save_labels, simplify, summarise, verdict
+from plantrag.answer_eval import (evaluate_row, load_labels, number_on_cited_page, save_labels, simplify, summarise,
+                                  to_grade, verdict)
 
 CHUNKS = [
     {"id": "klk_0", "company": "klk_2025", "page_start": 28, "page_end": 28, "text": "a landbank of\n355,828 hectares"},
@@ -72,6 +73,15 @@ def test_summary_counts_refusals_and_invalid_replies():
     assert s["wrongly_refused"] == 1
     assert (s["unanswerable"], s["correctly_refused"], s["unanswerable_answered"]) == (2, 1, 1)
     assert (s["passed_citation_check"], s["replies_with_an_answer"], s["invalid"]) == (2, 3, 1)
+
+
+def test_only_given_answers_that_code_cannot_decide_are_graded():
+    records = [run(ROW, answer="355828 ha"),                        # exact match: code decides
+               run(ROW, answer="The landbank is 355,828 hectares"),  # needs a grader
+               run(ROW, found=False),                                # refused: decided by status
+               run(ROW, chunk_id="made_up"),                         # invalid: decided by status
+               run(NO_ROW)]                                          # unanswerable question
+    assert [r["answer"] for r in to_grade(records)] == ["The landbank is 355,828 hectares"]
 
 
 def test_labels_survive_saving_and_loading(tmp_path):

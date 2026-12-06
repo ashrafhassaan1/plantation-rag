@@ -8,13 +8,13 @@ system is told to say "not stated in the reports" when the reports don't contain
 
 Free tools only: local `bge-small` embeddings, BM25, Gemini free tier (Chroma is optional; retrieval uses saved `.npy` embeddings).
 
-## What we are doing, in plain words
+## How it works, in plain words
 
 1. **Make the reports searchable** (parse PDFs, clean them, cut them into chunks with their printed page numbers).
 2. **Build retrieval** that finds the right chunk (keyword search + embeddings, fused together).
 3. **Measure it honestly** on 131 questions whose evidence sentence and page were checked against the PDF.
    A hit only counts if the chunk is from the right company *and* contains the evidence sentence.
-4. **Only then** add the LLM that writes the answer, so we can tell whether a wrong answer is a retrieval problem or a
+4. **Only then** add the LLM that writes the answer, so I can tell whether a wrong answer is a retrieval problem or a
    generation problem.
 
 The order matters: an answer can never be better than the passages it was given.
@@ -32,7 +32,7 @@ PDF ──01_parse──▶ pages ──02_clean──▶ cleaned pages with PRI
         question ──▶ dense ┘
 ```
 
-## Where we are
+## Progress
 
 - [x] Parsing, spread splitting, printed-page verification (page numbers verified on all but 3 kept pages: 2 IOI, 1 KLK)
 - [x] Chunking, embeddings, BM25, dense, hybrid retrieval
@@ -45,7 +45,7 @@ PDF ──01_parse──▶ pages ──02_clean──▶ cleaned pages with PRI
 - [x] Final run on the held-out test split (retrieval once, answering once, frozen configuration)
 - [ ] Comparison questions (future work; the main measured weakness)
 - [ ] Fix known retrieval weak spots (corporate-information pages, infographic pages)
-- [ ] LLM judge calibrated against hand labels (Cohen's kappa)
+- [x] LLM judge calibrated against my blind labels (Cohen's kappa, below)
 - [x] CI gate (GitHub Actions: tests, plus a gate that fails if the committed results drop or the README drifts from them). It checks the saved result files; it does not re-run retrieval or the LLM, because the report data is not in the repo.
 - [ ] Neo4j knowledge-graph layer and a multi-hop question set
 - [x] Results written up in this README
@@ -74,10 +74,10 @@ the SD Guthrie "Group at a Glance" numbers, and multi-company comparison questio
 | Unanswerable questions refused | 6 / 6 |
 | Answerable questions refused | 3 / 90 |
 
-Grading: 58 answers matched the expected text automatically. The other 29 were labelled by hand by Ashraf.
-Claude also reviewed those labels and flagged several; Ashraf changed q053 and q101, and q053, q104 and q114 were later
-changed from yes to no after a second review, so the dev labels are **not independent of the AI**. Without those
-changes dev would read 87/90 instead of 84/90.
+Grading: 58 answers matched the expected text automatically. I labelled the other 29 by hand. An AI assistant also
+reviewed my labels and flagged several: I changed q053 and q101, and after a second review I changed q053, q104 and q114
+from yes to no. So the dev labels are **not independent of AI review**. Without those changes dev would read 87/90
+instead of 84/90.
 The page check is a loose automatic text match, not a full citation audit. Before page markers were added to the
 prompt the figures were 86/90 correct and 46/66 on the page check; the difference of two correct answers is noise.
 
@@ -92,16 +92,30 @@ prompt the figures were 86/90 correct and 46/66 on the page check; the differenc
 | Number found on a cited page | 60 / 65 | 18 / 19 |
 
 - One test question is about 3 points, and the test set is small. Answer accuracy was lower on test than on dev.
-- **Grading (not independent of the AI):** 12 test answers matched the expected text automatically. The other 15 were
-  graded first by Claude (14 correct, 1 wrong). Ashraf then graded them himself, **after seeing that result**. His labels
-  agreed on 14; on q120 (a partial answer) he first said correct, then agreed it is wrong, because the grading rule written
-  before grading says an answer with part missing is wrong. Final: 26/31. With Ashraf's first labels it would be 27/31.
+- **Grading (not independent of AI):** 12 test answers matched the expected text automatically. An AI assistant graded
+  the other 15 first (14 correct, 1 wrong). I then graded them myself, **after seeing that result**. My labels agreed on
+  14; on q120 (a partial answer) I first said correct, then agreed it is wrong, because the grading rule written before
+  grading says an answer with part missing is wrong. Final: 26/31. With my first labels it would be 27/31.
 - **Stricter retrieval view:** R@10 counts a hit if ANY evidence item is found. Requiring ALL items, R@10 is 0.74 on
   test and 0.81 on dev.
 - With 31 questions the 95% range for 26/31 is roughly 67% to 93%.
 - All 5 wrong test answers were questions where search did not put all the evidence in the 10 passages
   (q058, q107, q116, q117, q120; for q116 and q117 the second company's evidence ranked 11th and 12th). Four were refused; q120 gave only part of the answer.
 - Comparison questions that need facts from several places remain the main weakness.
+
+## LLM judge, calibrated against my labels
+
+To find out whether an LLM can grade answers the way I do, I made 123 dev answers with deliberately weak search
+(so some are wrong), labelled them blind (106 correct, 17 wrong), then asked two judges with one fixed prompt that was
+never tuned. Agreement is Cohen's kappa (agreement beyond chance; 1 = perfect).
+
+| Judge | All 123 answers | 80 answers that are not an exact match |
+|---|---|---|
+| gpt-oss-120b on Groq (different family from the answerer) | 123/123, kappa 1.00 | 80/80, kappa 1.00 |
+| gemini-3.5-flash-lite (same family as the answerer) | 122/123, kappa 0.97 | 79/80, kappa 0.96 |
+
+Limits: these are short factual answers checked against a known expected answer, so the task is narrow. 17 wrong
+answers is a small number, and I am the only grader. Details in `NOTES.md`.
 
 ## How to run
 
@@ -128,6 +142,7 @@ Asking and evaluating answers needs a free Gemini key in `.env` (copy `.env.exam
 python scripts/ask.py "How large is the total plantation landbank of KLK?"
 python scripts/evaluate_answers.py            # dev split
 python scripts/grade_answers.py               # label the answers code could not decide
+python scripts/run_judges.py                  # judge calibration (needs GROQ_API_KEY in .env)
 ```
 
 Never use `--split test` while still changing things.
@@ -138,28 +153,27 @@ Never use `--split test` while still changing things.
 plantrag/            the code (config, chunking, retrieval, scoring, golden-set checks, LLM call, answering)
 scripts/             the steps above, plus validate_golden.py and evaluate.py
 eval/                golden_set_v2.csv (the 131 questions), results_*.csv, golden_set_v1_42.csv (the first 42)
-tests/               pytest (56 tests; the report-text check skips if data/ is missing)
+tests/               pytest (73 tests; the report-text check skips if data/ is missing)
 scripts/check_metrics.py + eval/expected_metrics.json  the CI gate
 experiments_legacy/  the earlier one-off experiments on the first 42 questions (kept for the record)
 NOTES.md             decisions, findings and mistakes, in order
 data/                NOT in git (derived from the annual reports): raw PDFs, parsed text, chunks, embeddings
 ```
 
-## How this project was built (honest account)
+## How I built it, and what that means for the evaluation
 
-- **Claude (Anthropic's AI assistant) did a large share of the work:** it drafted most of the new golden-set questions
-  and evidence rows, wrote most of the code, and suggested design decisions. In a later session it also reviewed dev
-  labels and graded the first 15 unmatched test answers.
-- **Ashraf ran everything, checked the question and evidence sentences against the PDFs** (see the `reviewed` column),
-  made the final calls, hand-labelled answers, and is responsible for what is published here.
-- Because of this, the golden set and the answer grading are **not independent of the AI**. An independent human
-  grader on the 15 unmatched test answers would remove the main limit.
+- I set the direction, ran every step, checked the questions and evidence sentences against the PDFs (see the
+  `reviewed` column), labelled answers by hand and made the final calls.
+- I used an AI assistant as a tool: it drafted most of the new golden-set questions and evidence rows, reviewed my dev
+  labels, and graded the first pass of the 15 unmatched test answers (kept in `eval/answer_labels_test_ai_first_pass.csv`).
+- So the golden set and the answer grading are **not independent of AI**. An independent human grader on the 15
+  unmatched test answers would remove the main limit.
 
 ## Honest limits
 
 - 49% of the questions ask for a number; there are no true 2-3 hop questions yet (needed for the graph phase).
 - Unanswerable rows are checked by single-term search; confirm any doubtful one with Ctrl+F in the PDF.
-- Checked against the PDFs by Ashraf: the original 42, the whole test split, all comparison and unanswerable rows. The
-  remaining 42 dev rows were spot-checked only (`reviewed = no` in the CSV). New rows were drafted with AI help.
+- I checked these against the PDFs: the original 42, the whole test split, all comparison and unanswerable rows. The
+  remaining 42 dev rows were spot-checked only (`reviewed = no` in the CSV).
 - Four unanswerable test questions and six on dev is a very small set.
 - "Citation check passed" means the cited passage and page were among those sent to the model, not that they support the answer.

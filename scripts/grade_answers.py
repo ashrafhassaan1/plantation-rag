@@ -1,7 +1,8 @@
 """Label by hand the answers that code could not decide. Run evaluate_answers.py first.
 
-python scripts/grade_answers.py                 # dev
+  python scripts/grade_answers.py                 # dev
   python scripts/grade_answers.py --split test
+  python scripts/grade_answers.py --split dev_weak_dense_top3   # judge-calibration answers (own labels file)
 
 For each one: y = correct, n = wrong, s = skip for now, q = quit. Every label is saved at once.
 """
@@ -14,7 +15,7 @@ from plantrag import config
 from plantrag.answer_eval import load_labels, read_csv, report, save_labels, summarise, verdict
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--split", default="dev", choices=["dev", "test"])
+ap.add_argument("--split", default="dev", help="dev, test, or a weak run such as dev_weak_dense_top3")
 split = ap.parse_args().split
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 records = read_csv(config.EVAL / f"answers_{split}.csv")
@@ -36,4 +37,8 @@ for n, r in enumerate(pending, 1):
         labels[(r["id"], r["answer"])] = "yes" if choice == "y" else "no"
         save_labels(labels_path, labels)
 
-print("\n" + report(summarise(records, labels), split))
+if split in ("dev", "test"):
+    print("\n" + report(summarise(records, labels), split))
+else:  # a weak calibration run is not a system result, so no accuracy report
+    given = [labels[(r["id"], r["answer"])] for r in records if (r["id"], r["answer"]) in labels]
+    print(f"\nLabels in {labels_path.name}: {given.count('yes')} yes, {given.count('no')} no")
