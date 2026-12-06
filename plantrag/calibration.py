@@ -13,6 +13,7 @@ Three rules keep the set fair:
 Refusals and invalid replies do not go on the sheet: refusals are decided by status, so the judge never grades them.
 """
 import random
+from pathlib import Path
 
 from .answer import answer_question
 
@@ -67,3 +68,31 @@ def make_sheet_and_key(records, splits, seed=SEED):
                       "answer": r["answer"], "correct": ""})
         key.append({"cal_id": cal_id, "split": splits[r["question_id"]], **r})
     return sheet, key
+
+
+def load_labelled(folder):
+    """Every labelled answer from all <setup>_sheet.csv files in `folder`, joined with its key file.
+
+    Returns (rows, unlabelled count). Each row: setup, cal_id, question, expected, answer, label ('yes' or 'no').
+    Only cal_id and correct are read from the sheet (it may have been saved with just those two columns);
+    the question, expected answer and answer come from the key file.
+    Backup copies (names containing 'backup') are ignored.
+    """
+    from .answer_eval import read_csv
+
+    rows, unlabelled = [], 0
+    for sheet_path in sorted(Path(folder).glob("*_sheet.csv")):
+        if "backup" in sheet_path.name:
+            continue
+        setup = sheet_path.name[: -len("_sheet.csv")]
+        key = {k["cal_id"]: k for k in read_csv(sheet_path.with_name(f"{setup}_key.csv"))}
+        for s in read_csv(sheet_path):
+            label = s["correct"].strip().lower()
+            if label not in ("yes", "no"):
+                unlabelled += 1
+                continue
+            k = key[s["cal_id"]]
+            rows.append({"setup": setup, "cal_id": s["cal_id"], "question_id": k["question_id"],
+                         "question": k["question"], "expected": k["expected"], "answer": k["answer"],
+                         "label": label})
+    return rows, unlabelled

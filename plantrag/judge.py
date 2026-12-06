@@ -8,16 +8,22 @@ The prompt below is fixed. It was written from the grading rules before any judg
 changed to fit them. That is why agreement can be measured on every labelled row.
 
 Two judges use the same prompt:
-  main    Llama 3.3 70B on Groq: a different model family from the Gemini model that writes the answers
-  second  Gemini (the answer model's family), for comparison
+  main    gpt-oss-120b on Groq (free tier): a different model family from the Gemini model that writes the answers
+  gemini  Gemini (the answer model's family), for comparison
+Groq retired its Llama models in August 2026, so the main judge is gpt-oss. To try another Groq model, set
+PLANTATION_JUDGE_MODEL in .env (list what your key can use: python scripts/list_groq_models.py).
 """
 import json
+import os
+
+from dotenv import load_dotenv
 
 from . import config
 from .llm import ask_llm, gemini_call, groq_call
 
+load_dotenv(config.ROOT / ".env", encoding="utf-8-sig")  # so PLANTATION_JUDGE_MODEL can be set in .env
 JUDGES = {
-    "llama": {"model": "llama-3.3-70b-versatile", "call": groq_call},
+    "main": {"model": os.environ.get("PLANTATION_JUDGE_MODEL", "openai/gpt-oss-120b"), "call": groq_call},
     "gemini": {"model": config.LLM_MODEL, "call": gemini_call},
 }
 
@@ -62,7 +68,7 @@ def parse_verdict(reply):
     return (verdict if verdict in ("yes", "no") else None), reason
 
 
-def judge_answer(question, expected, answer, judge="llama", ask=ask_llm):
+def judge_answer(question, expected, answer, judge="main", ask=ask_llm):
     """Ask one judge about one answer. Temperature 0 and the disk cache make a re-run give the same verdicts."""
     settings = JUDGES[judge]
     reply = ask(build_judge_prompt(question, expected, answer), model=settings["model"], call=settings["call"])

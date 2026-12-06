@@ -38,6 +38,7 @@ def gemini_call(prompt, model, temperature):
 def groq_call(prompt, model, temperature):
     """Ask a model on Groq (free tier, used for the judge). Groq speaks the OpenAI chat format, so plain HTTP is enough
     and no extra package is needed. An HTTP error keeps its status in error.code, so 429 is retried like Gemini's."""
+    import urllib.error
     import urllib.request
 
     from dotenv import load_dotenv
@@ -49,9 +50,18 @@ def groq_call(prompt, model, temperature):
     body = json.dumps({"model": model, "temperature": temperature,
                        "messages": [{"role": "user", "content": prompt}]}).encode("utf-8")
     request = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions", data=body, method="POST",
-                                     headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
-    with urllib.request.urlopen(request, timeout=60) as response:
-        return json.loads(response.read().decode("utf-8"))["choices"][0]["message"]["content"]
+                                     headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json",
+                                              # Groq's firewall refuses Python's default "Python-urllib" name
+                                              "User-Agent": "plantation-rag/1.0"})
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            return json.loads(response.read().decode("utf-8"))["choices"][0]["message"]["content"]
+    except urllib.error.HTTPError as error:
+        # show Groq's own explanation (it never contains the key); keep the status in .code so 429 is retried
+        detail = error.read().decode("utf-8", errors="replace")[:300]
+        problem = RuntimeError(f"Groq said HTTP {error.code}: {detail}")
+        problem.code = error.code
+        raise problem from None
 
 
 def cache_key(prompt, model, temperature):

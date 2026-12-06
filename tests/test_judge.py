@@ -44,7 +44,7 @@ def test_each_judge_uses_its_own_model():
         assert result == {"verdict": "no", "reason": "same figure"}
         assert ask.calls[0]["model"] == JUDGES[name]["model"]
         assert ask.calls[0]["call"] is JUDGES[name]["call"]
-    assert JUDGES["llama"]["model"] != JUDGES["gemini"]["model"]
+    assert JUDGES["main"]["model"] != JUDGES["gemini"]["model"]
 
 
 def test_kappa_matches_a_worked_example():

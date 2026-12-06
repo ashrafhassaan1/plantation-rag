@@ -1,7 +1,8 @@
 """Tests for plantrag.calibration using a fake model and a fake search (no internet, no data)."""
 import json
 
-from plantrag.calibration import answer_all, assign_splits, drop_seen, make_sheet_and_key
+from plantrag.answer_eval import write_csv
+from plantrag.calibration import answer_all, assign_splits, drop_seen, load_labelled, make_sheet_and_key
 
 CHUNKS = [{"id": "klk_0", "company": "klk_2025", "page_start": 28, "page_end": 28, "text": "355,828 hectares"}]
 ROWS = [{"id": f"q{n:03}", "category": "number", "question": f"Question {n}?", "answer": f"{n} ha"}
@@ -65,3 +66,18 @@ def test_answers_already_labelled_are_not_put_on_a_new_sheet():
     kept = drop_seen(records, seen)
     assert "q001" not in {r["question_id"] for r in kept}      # same question, same answer: skipped
     assert "q003" in {r["question_id"] for r in kept}          # same question, new answer: kept
+
+
+def test_labelled_rows_are_loaded_from_every_sheet(tmp_path):
+    for setup, labels in (("dense_top3", ["yes", "no"]), ("bm25_top1", ["No ", ""])):
+        sheet = [{"cal_id": f"C00{n}", "correct": label} for n, label in enumerate(labels, 1)]  # only two columns
+        key = [{"cal_id": f"C00{n}", "question_id": f"q00{n}", "question": "Q?", "expected": "1 ha", "answer": "2 ha"}
+               for n in range(1, len(labels) + 1)]
+        write_csv(tmp_path / f"{setup}_sheet.csv", sheet)
+        write_csv(tmp_path / f"{setup}_key.csv", key)
+    write_csv(tmp_path / "dense_top3_sheet_before_dedupe_backup.csv", [{"cal_id": "C009", "correct": "yes"}])
+    rows, unlabelled = load_labelled(tmp_path)
+    assert [(r["setup"], r["cal_id"], r["label"]) for r in rows] == [
+        ("bm25_top1", "C001", "no"), ("dense_top3", "C001", "yes"), ("dense_top3", "C002", "no")]
+    assert rows[0]["answer"] == "2 ha"                       # texts come from the key file
+    assert unlabelled == 1

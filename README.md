@@ -45,7 +45,7 @@ PDF ──01_parse──▶ pages ──02_clean──▶ cleaned pages with PRI
 - [x] Final run on the held-out test split (retrieval once, answering once, frozen configuration)
 - [ ] Comparison questions (future work; the main measured weakness)
 - [ ] Fix known retrieval weak spots (corporate-information pages, infographic pages)
-- [ ] LLM judge calibrated against hand labels (Cohen's kappa)
+- [x] LLM judge calibrated against my blind labels (Cohen's kappa, below)
 - [x] CI gate (GitHub Actions: tests, plus a gate that fails if the committed results drop or the README drifts from them). It checks the saved result files; it does not re-run retrieval or the LLM, because the report data is not in the repo.
 - [ ] Neo4j knowledge-graph layer and a multi-hop question set
 - [x] Results written up in this README
@@ -103,6 +103,20 @@ prompt the figures were 86/90 correct and 46/66 on the page check; the differenc
   (q058, q107, q116, q117, q120; for q116 and q117 the second company's evidence ranked 11th and 12th). Four were refused; q120 gave only part of the answer.
 - Comparison questions that need facts from several places remain the main weakness.
 
+## LLM judge, calibrated against my labels
+
+To find out whether an LLM can grade answers the way I do, I made 123 dev answers with deliberately weak search
+(so some are wrong), labelled them blind (106 correct, 17 wrong), then asked two judges with one fixed prompt that was
+never tuned. Agreement is Cohen's kappa (agreement beyond chance; 1 = perfect).
+
+| Judge | All 123 answers | 80 answers that are not an exact match |
+|---|---|---|
+| gpt-oss-120b on Groq (different family from the answerer) | 123/123, kappa 1.00 | 80/80, kappa 1.00 |
+| gemini-3.5-flash-lite (same family as the answerer) | 122/123, kappa 0.97 | 79/80, kappa 0.96 |
+
+Limits: these are short factual answers checked against a known expected answer, so the task is narrow. 17 wrong
+answers is a small number, and I am the only grader. Details in `NOTES.md`.
+
 ## How to run
 
 **Setup (a normal PC):** `python -m venv .venv`, activate it, `pip install -r requirements.txt`. Put the three PDFs in
@@ -128,6 +142,7 @@ Asking and evaluating answers needs a free Gemini key in `.env` (copy `.env.exam
 python scripts/ask.py "How large is the total plantation landbank of KLK?"
 python scripts/evaluate_answers.py            # dev split
 python scripts/grade_answers.py               # label the answers code could not decide
+python scripts/run_judges.py                  # judge calibration (needs GROQ_API_KEY in .env)
 ```
 
 Never use `--split test` while still changing things.
@@ -138,7 +153,7 @@ Never use `--split test` while still changing things.
 plantrag/            the code (config, chunking, retrieval, scoring, golden-set checks, LLM call, answering)
 scripts/             the steps above, plus validate_golden.py and evaluate.py
 eval/                golden_set_v2.csv (the 131 questions), results_*.csv, golden_set_v1_42.csv (the first 42)
-tests/               pytest (57 tests; the report-text check skips if data/ is missing)
+tests/               pytest (73 tests; the report-text check skips if data/ is missing)
 scripts/check_metrics.py + eval/expected_metrics.json  the CI gate
 experiments_legacy/  the earlier one-off experiments on the first 42 questions (kept for the record)
 NOTES.md             decisions, findings and mistakes, in order

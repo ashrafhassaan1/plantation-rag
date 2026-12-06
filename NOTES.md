@@ -186,8 +186,35 @@ Goal: find out whether an LLM can grade answers the way I do, measured by Cohen'
   so and report both versions.
 - Test split: not used to tune anything. The test answers are not re-run.
 
+## Judge calibration results (dev only, prompt fixed before judging)
+What changed from the plan above, and why:
+- Calibration set: I used `scripts/make_calibration_set.py` instead of `run_weak_answers.py`. It shows me only the
+  question, the expected answer and the answer, in shuffled order, so nothing hints at the verdict while I label.
+- The first weak setting (dense top 3) gave 70 answers but only 7 I labelled "no", so I added three weaker settings:
+  dense top 1, BM25 top 1 and hybrid top 1. An answer already labelled (same question, same text) is not repeated.
+- I planned to tune the prompt on part of the set and measure on the rest. With so few "no" labels I decided instead to
+  fix the prompt once from the grading rules and never change it, and to measure on every labelled answer.
+- Main judge: `openai/gpt-oss-120b` on Groq, not Llama. Groq retired its Llama models in August 2026. gpt-oss is still
+  a different model family from the Gemini answerer, which is the point.
+
+Calibration set: 123 answers, labelled blind by me before any judge ran: 106 yes, 17 no
+(dense top 3: 7/70 no; dense top 1: 3/22; BM25 top 1: 4/24; hybrid top 1: 3/7).
+
+| Judge | All 123 answers | 80 answers that are not an exact match |
+|---|---|---|
+| gpt-oss-120b (main, Groq) | 123/123 agree, kappa 1.00 | 80/80, kappa 1.00 |
+| gemini-3.5-flash-lite (same family as the answerer) | 122/123, kappa 0.97 | 79/80, kappa 0.96 |
+
+- Gemini's one disagreement (dense_top1 C028): I said wrong, it said correct, the lenient direction.
+- The 80 non-exact answers are the honest figure: the 43 exact matches are easy for any judge.
+- Limits: short factual answers checked against a known expected answer, which is a narrow task. It says nothing about
+  judging long answers or judging without a reference. 17 "no" labels is still small: zero disagreements in 80 means
+  the true disagreement rate is probably below about 4%, not zero. I am the only grader.
+- Run: `python scripts/run_judges.py` (needs `GROQ_API_KEY` in `.env`). The labelled sheets and verdicts stay in
+  `eval/calibration/`, which is not committed, like the other answer data.
+- These weak-setting answers are calibration material only. They are not results of the system.
+
 ## Open items
-- NEXT: judge calibration (plan above). Step 1: `python scripts/run_weak_answers.py`, then label blind with
-  `python scripts/grade_answers.py --split dev_weak_dense_top3`.
-- Then: comparison-question decomposition (dev only), then interview practice.
+- NEXT: comparison-question decomposition (dev only), then interview practice.
+- Possible: let the main judge grade the dev answers that code cannot decide, instead of grading them by hand.
 - Not planned unless there is lots of time: Neo4j graph layer, retrieval weak spots, demo page.
