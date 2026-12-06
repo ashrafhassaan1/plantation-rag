@@ -1,0 +1,59 @@
+"""Tests for plantrag.calibration using a fake model and a fake search (no internet, no data)."""
+import json
+
+from plantrag.calibration import answer_all, assign_splits, make_sheet_and_key
+
+CHUNKS = [{"id": "klk_0", "company": "klk_2025", "page_start": 28, "page_end": 28, "text": "355,828 hectares"}]
+ROWS = [{"id": f"q{n:03}", "category": "number", "question": f"Question {n}?", "answer": f"{n} ha"}
+        for n in range(1, 11)]
+
+
+class FakeRetriever:
+    chunks = CHUNKS
+
+    def search(self, question):
+        return [0]
+
+
+def fake_ask(prompt):
+    """Answers odd-numbered questions, refuses even-numbered ones."""
+    n = int(prompt.rsplit("Question ", 1)[1].split("?")[0])
+    if n % 2 == 0:
+        return json.dumps({"found": False, "answer": "", "citations": []})
+    return json.dumps({"found": True, "answer": f"about {n} ha", "citations": [{"chunk_id": "klk_0", "page": 28}]})
+
+
+def test_split_is_fixed_and_ignores_order():
+    ids = [r["id"] for r in ROWS]
+    first = assign_splits(ids)
+    assert first == assign_splits(list(reversed(ids)))          # same split every run, whatever the order
+    assert list(first.values()).count("tune") == 4               # 40% of 10
+    assert set(first.values()) == {"tune", "heldout"}
+
+
+def test_only_answered_replies_go_on_the_sheet():
+    records = answer_all(ROWS, FakeRetriever(), k=3, setup="dense_top3", ask=fake_ask)
+    assert [r["status"] for r in records].count("not_stated") == 5
+    sheet, key = make_sheet_and_key(records, assign_splits(r["id"] for r in ROWS))
+    assert len(sheet) == len(key) == 5
+    assert {k["question_id"] for k in key} == {"q001", "q003", "q005", "q007", "q009"}
+
+
+def test_sheet_hides_everything_that_hints_at_the_verdict():
+    records = answer_all(ROWS, FakeRetriever(), k=3, setup="dense_top3", ask=fake_ask)
+    sheet, key = make_sheet_and_key(records, assign_splits(r["id"] for r in ROWS))
+    assert list(sheet[0]) == ["cal_id", "question", "expected", "answer", "correct"]
+    assert all(s["correct"] == "" for s in sheet)
+    # the key links each cal_id back to its question and split
+    for s, k in zip(sheet, key):
+        assert (s["cal_id"], s["question"], s["answer"]) == (k["cal_id"], k["question"], k["answer"])
+        assert k["split"] in ("tune", "heldout") and k["setup"] == "dense_top3"
+
+
+def test_sheet_order_is_shuffled_but_repeatable():
+    records = answer_all(ROWS, FakeRetriever(), k=3, setup="dense_top3", ask=fake_ask)
+    splits = assign_splits(r["id"] for r in ROWS)
+    sheet_a, key_a = make_sheet_and_key(records, splits)
+    sheet_b, _ = make_sheet_and_key(records, splits)
+    assert sheet_a == sheet_b
+    assert [k["question_id"] for k in key_a] != sorted(k["question_id"] for k in key_a)
