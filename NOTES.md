@@ -402,6 +402,40 @@ check. It also costs one extra model call per question. I do not claim it as a m
 - What it suggests: the corporate-information failures are on the chunk side (list pages with no company name or
   section label in the text), so a query-side fix cannot reach them.
 
+### Follow-up: section labels on chunks (dev only)
+
+**Design** (`plantrag/sections.py`). Each chunk's BM25 text gets the company's full name and the report section(s)
+its pages belong to, for example "IOI Corporation Berhad (IOI). Section: Corporate Information". The section map
+(112 entries) was transcribed from each report's contents page; for 110 entries the title words appear on the start
+page (the other two: a page that is not kept and a table-only page). This differs from the company-only header in
+section 4: it adds section titles, and only BM25 sees it, so embeddings are unchanged and nothing was re-embedded.
+Evidence is still checked on the original chunk text. Run with `evaluate.py --labels` (dev only; combinable with
+`--rewrite`).
+
+**My prediction before running:** labels alone would change little, because questions rarely use section names;
+labels plus the rewrite were more likely to lift the corporate-information questions.
+
+| Dev retrieval (90) | R@1 | R@3 | R@5 | R@10 | MRR | Not in top 10 |
+|---|---|---|---|---|---|---|
+| Hybrid (frozen) | 0.37 | 0.61 | 0.70 | 0.83 | 0.52 | 15 |
+| Hybrid + labels | 0.36 | 0.60 | 0.71 | 0.83 | 0.51 | 15 |
+| Hybrid + rewrite | 0.34 | 0.63 | 0.72 | 0.88 | 0.53 | 11 |
+| Hybrid + labels + rewrite | 0.30 | 0.62 | 0.72 | 0.88 | 0.49 | 11 |
+
+- Labels alone: 3 questions entered the top 10 (q029, q090, q114) and 3 left (q011, q013, q113). No net change.
+  The SD Guthrie "Group at a Glance" questions moved up (q028 40 to 26, q029 16 to 7, q030 44 to 17), as the header
+  did in section 4, but none of the corporate-information questions was fixed (q010 89 to 91, q027 65 to 46).
+- Labels plus rewrite against rewrite alone: q061 entered, q113 left, and rank 1 got worse (R@1 0.34 to 0.30).
+- q026 and q105 are outside the top 100 in all four configurations.
+- The first prediction held; the second was wrong. My guess (not verified) is that the labels also help competing
+  chunks: the Audit and Risk Management Committee Report pages now carry that title too, and they use the same words
+  as q026 far more often than the one-line entry on the corporate-information page.
+
+**Decision.** Labels are not adopted and not combined with the rewrite. The code stays as an option so these numbers
+can be reproduced. The test split was NOT re-run; CI minimums are unchanged. I am stopping retrieval tuning here: four
+approaches on these pages (company header, routing, rewrite, section labels) moved one to four questions each, and
+continuing would mean fitting the dev set. The remaining misses are recorded as a known limitation.
+
 ## 15. Lessons so far
 
 - Measuring retrieval separately paid off: every wrong test answer traces back to evidence missing from the top 10.
@@ -416,10 +450,11 @@ check. It also costs one extra model call per question. I do not claim it as a m
 ## 16. Current limitations and next steps
 
 Known weak spots: corporate-information pages (auditor, committee chair, board roles), SD Guthrie's "Group at a
-Glance" figures, tables extracted as single words, and comparison questions. Query rewriting (section 14) did not fix
-the corporate-information pages.
+Glance" figures, tables extracted as single words, and comparison questions. Neither query rewriting nor section
+labels (section 14) fixed the corporate-information pages.
 
 - NEXT: licence, demo, resume bullets and interview practice.
-- Possible: a chunk-side fix for list pages (page section title in each chunk's search text), measured on dev only.
+- Possible, if revisited: extract the corporate-information pages into a small role -> name table and look facts up
+  there, rather than search for them. This would need new questions to evaluate it fairly.
 - Possible: let the main judge grade the dev answers that code cannot decide, instead of grading them by hand.
 - Not planned unless there is lots of time: Neo4j graph layer, other retrieval weak spots, demo page.

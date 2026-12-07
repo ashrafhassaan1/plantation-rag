@@ -55,15 +55,24 @@ def load_embeddings(chunks, size=1200):
     return E
 
 
+def bm25_text(chunk, labels=False):
+    """The text BM25 indexes: the chunk text, with its company and section label in front if labels=True.
+    Only the search index sees the label; scoring and the answer prompt use the original text."""
+    if not labels:
+        return chunk["text"]
+    from .sections import chunk_label
+    return chunk_label(chunk) + "\n" + chunk["text"]
+
+
 class Retriever:
-    def __init__(self, chunks, mode="hybrid", size=1200, embeddings=None, model=None):
+    def __init__(self, chunks, mode="hybrid", size=1200, embeddings=None, model=None, labels=False):
         assert mode in ("bm25", "dense", "hybrid")
-        self.chunks, self.mode = chunks, mode
+        self.chunks, self.mode, self.labels = chunks, mode, labels
         self.company = [c["company"] for c in chunks]
         self.bm25 = self.E = self.model = None
         if mode in ("bm25", "hybrid"):
             from rank_bm25 import BM25Okapi
-            self.bm25 = BM25Okapi([tokens(c["text"]) for c in chunks])
+            self.bm25 = BM25Okapi([tokens(bm25_text(c, labels)) for c in chunks])
         if mode in ("dense", "hybrid"):
             self.E = embeddings if embeddings is not None else load_embeddings(chunks, size)
             self.model = model
