@@ -54,15 +54,20 @@ def evaluate_row(row, retriever, pages=None, **kwargs):
         "question": row["question"], "expected": row["answer"],
         "status": result["status"], "answer": result["answer"],
         "citations": "; ".join(f'{c["company"]} p.{c["page"]}' for c in result["citations"]),
-        "evidence_retrieved": "", "evidence_cited_any": "", "evidence_cited_all": "",
+        "evidence_retrieved": "", "evidence_retrieved_all": "", "evidence_cited_any": "", "evidence_cited_all": "",
         "problems": "; ".join(result["problems"]),
         "number_on_cited_page": "",
+        "sub_questions": "",
     }
+    if result.get("sub_questions"):
+        sub = result["sub_questions"]
+        record["sub_questions"] = f'[{sub["how"]}] ' + " | ".join(q for _, q in sub["plan"])
     if pages is not None and result["status"] == "answered":
         record["number_on_cited_page"] = number_on_cited_page(result["answer"], result["citations"], pages)
     if row["answerable"] == "yes":
         cited = [by_id[c["chunk_id"]] for c in result["citations"]]
-        record["evidence_retrieved"] = yes_no(has_evidence([by_id[i] for i in result["retrieved"]], row)[0])
+        any_sent, all_sent = has_evidence([by_id[i] for i in result["retrieved"]], row)
+        record["evidence_retrieved"], record["evidence_retrieved_all"] = yes_no(any_sent), yes_no(all_sent)
         if result["status"] == "answered":
             any_, all_ = has_evidence(cited, row)
             record["evidence_cited_any"], record["evidence_cited_all"] = yes_no(any_), yes_no(all_)
@@ -158,6 +163,15 @@ def write_csv(path, records):
 def load_labels(path):
     """{(question id, answer text): 'yes' or 'no'}. A label only applies to the exact answer you judged."""
     return {(r["id"], r["answer"]): r["correct"] for r in read_csv(path)}
+
+
+def labels_for(eval_dir, split):
+    """(labels to judge by, labels of this split only). A decomposed dev run also uses my dev labels: a label belongs
+    to one exact answer text, so an answer that did not change keeps its label and only new answers need one."""
+    own = load_labels(Path(eval_dir) / f"answer_labels_{split}.csv")
+    labels = load_labels(Path(eval_dir) / "answer_labels_dev.csv") if split == "dev_decomposed" else {}
+    labels.update(own)
+    return labels, own
 
 
 def save_labels(path, labels):

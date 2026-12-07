@@ -80,6 +80,10 @@ class Retriever:
             s = [int(i) for i in np.argsort(-self.bm25.get_scores(tokens(q)))[:n]]
         return {"dense": d, "bm25": s, "hybrid": rrf(d, s) if d and s else None}[self.mode]
 
+    def search_company(self, q, company, n=config.POOL):
+        """The best chunks of ONE company for q: rank every chunk, then keep only that company's."""
+        return [i for i in self._global(q, len(self.chunks)) if self.company[i] == company][:n]
+
     def search(self, q, per_company=False, n=config.POOL):
         named = companies_named(q) if per_company else []
         if len(named) < 2:
