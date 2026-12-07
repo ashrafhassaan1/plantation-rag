@@ -6,7 +6,8 @@ Weaker retrieval (for example dense-only, top 3) shows the model worse passages,
 Three rules keep the set fair:
   - dev questions only. The test split is never touched.
   - the tune / held-out split is made from the question ids alone, BEFORE any answer exists, with a fixed seed.
-    The judge prompt may be tuned on "tune" rows; agreement (kappa) is measured once on "heldout" rows.
+    (In the end the judge prompt was fixed once and never tuned, so kappa is measured on every labelled row and
+    the split is only recorded in the key file. See NOTES.md, "Judge calibration".)
   - the grading sheet shows only the question, the expected answer and the answer, in shuffled order.
     Everything that could hint at the verdict (setup, status, evidence found) stays in the separate key file.
 

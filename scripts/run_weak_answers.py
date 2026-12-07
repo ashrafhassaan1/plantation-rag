@@ -1,5 +1,8 @@
 """Make realistic WRONG answers for judge calibration, using a deliberately weaker search.
 
+Superseded by scripts/make_calibration_set.py, which writes blind labelling sheets; the calibration results
+in NOTES.md were made with that script. This one is kept because the calibration plan in NOTES.md refers to it.
+
 The real system is frozen (hybrid search, top 10). This script uses the same model and the same prompt on the
 dev split, but gives the model fewer and worse passages. That produces the mistakes a real system makes
 (a partial figure, the wrong year, a fact from the wrong company), so the judge is tested on real errors,
