@@ -358,7 +358,86 @@ for three), and the ORIGINAL question goes to the unchanged answer prompt with t
 - **Status:** an option (`--decompose`), not part of the frozen configuration. The test split was NOT re-run; the
   test results in section 9 are those of the frozen configuration. CI minimums are unchanged.
 
-## 14. Lessons so far
+## 14. Query rewriting into report wording (dev-only retrieval experiment, after the test run)
+
+**Why.** I looked at the 15 dev questions whose evidence was not in the hybrid top 10. They fell into three groups:
+- Corporate-information pages (q010, q026, q027, q064, q105, and comparison q119): lists of names under formal
+  labels. The questions use everyday words the page does not ("chairs" vs "(Chairman)", "firm"/"auditor" vs
+  "AUDITORS"), BM25 has no stemming, and two IOI p.88 chunks never say "IOI".
+- Tables and infographics (q028, q029, q030, q073, and q113 from section 13): one cell per line, so there are almost
+  no sentence words to match.
+- A fact inside a chunk about something else (q048, q053, q090), ranked 14 to 38.
+
+The common cause is a word mismatch between the question and the page, so I tried rewriting the question rather
+than changing the chunks (a company-only chunk header had already tied in section 4).
+
+**Design.** The model rewrites each question as one search query in the wording a report page
+would use (formal titles, headings, table labels, singular and plural forms). The original question is still
+searched; the two hybrid rankings are fused with RRF. If the reply is unusable, the original ranking is kept. The
+prompt is generic: it names no headings or terms from the golden set, and I wrote it once and did not change it after
+seeing results. The code (`plantrag/rewrite.py`, a `--rewrite` option for `scripts/evaluate.py`) and the result
+file with every rewritten query are on the [`chunk-labels` branch](https://github.com/ashrafhassaan1/plantation-rag/tree/chunk-labels), not on main. The model rewrote 89 of 90 questions;
+q054 fell back to the original.
+
+**Results** (dev, 90 answerable, strict scoring):
+
+| Dev retrieval | R@1 | R@3 | R@5 | R@10 | MRR | Not in top 10 |
+|---|---|---|---|---|---|---|
+| Hybrid (frozen) | 0.37 | 0.61 | 0.70 | 0.83 | 0.52 | 15 |
+| Hybrid + rewrite | 0.34 | 0.63 | 0.72 | 0.88 | 0.53 | 11 |
+
+- Entered the top 10: q029 (16 to 9), q053 (20 to 7), q064 (12 to 7), q090 (14 to 4), comparison q114 (16 to 7).
+- Left the top 10: q061 (8 to 13). Comparison q119 got worse (69 to outside the top 100).
+- Rank 1: 4 gained (q016, q065, q070, q106), 6 lost (q001, q007, q021, q034, q115, q121), hence the lower R@1.
+- The pages I aimed at mostly still fail: of the 6 corporate-information questions only q064 entered the top 10.
+  q010 (89 to 17) and q027 (65 to 28) moved up but stayed out; q026 and q105 are still outside the top 100.
+
+**My reading.** Net +4 questions at R@10 (about 4 points) is just above my noise line of about 3 points, R@1 went down,
+and the rewritten queries are long keyword lists with guessed synonyms, which helps recall but dilutes the top
+ranks. The gains came mostly from number questions, not the corporate-information pages that motivated the
+change. I chose this fix after looking at the dev misses, and the test split is closed, so there is no held-out
+check. It also costs one extra model call per question. I do not claim it as a measured improvement.
+- **Status:** kept on the experiment branch, not merged into main or the frozen configuration. Answer accuracy with it
+  was not measured.
+  The test split was NOT re-run. CI minimums are unchanged.
+- What it suggests: the corporate-information failures are on the chunk side (list pages with no company name or
+  section label in the text), so a query-side fix cannot reach them.
+
+### Follow-up: section labels on chunks (dev only)
+
+**Design.** Each chunk's BM25 text gets the company's full name and the report section(s)
+its pages belong to, for example "IOI Corporation Berhad (IOI). Section: Corporate Information". The section map
+(112 entries) was transcribed from each report's contents page; for 110 entries the title words appear on the start
+page (the other two: a page that is not kept and a table-only page). This differs from the company-only header in
+section 4: it adds section titles, and only BM25 sees it, so embeddings are unchanged and nothing was re-embedded.
+Evidence is still checked on the original chunk text. The code (`plantrag/sections.py`, a `--labels` option) and
+result files are on the [`chunk-labels` branch](https://github.com/ashrafhassaan1/plantation-rag/tree/chunk-labels).
+
+**My prediction before running:** labels alone would change little, because questions rarely use section names;
+labels plus the rewrite were more likely to lift the corporate-information questions.
+
+| Dev retrieval (90) | R@1 | R@3 | R@5 | R@10 | MRR | Not in top 10 |
+|---|---|---|---|---|---|---|
+| Hybrid (frozen) | 0.37 | 0.61 | 0.70 | 0.83 | 0.52 | 15 |
+| Hybrid + labels | 0.36 | 0.60 | 0.71 | 0.83 | 0.51 | 15 |
+| Hybrid + rewrite | 0.34 | 0.63 | 0.72 | 0.88 | 0.53 | 11 |
+| Hybrid + labels + rewrite | 0.30 | 0.62 | 0.72 | 0.88 | 0.49 | 11 |
+
+- Labels alone: 3 questions entered the top 10 (q029, q090, q114) and 3 left (q011, q013, q113). No net change.
+  The SD Guthrie "Group at a Glance" questions moved up (q028 40 to 26, q029 16 to 7, q030 44 to 17), as the header
+  did in section 4, but none of the corporate-information questions was fixed (q010 89 to 91, q027 65 to 46).
+- Labels plus rewrite against rewrite alone: q061 entered, q113 left, and rank 1 got worse (R@1 0.34 to 0.30).
+- q026 and q105 are outside the top 100 in all four configurations.
+- The first prediction held; the second was wrong. My guess (not verified) is that the labels also help competing
+  chunks: the Audit and Risk Management Committee Report pages now carry that title too, and they use the same words
+  as q026 far more often than the one-line entry on the corporate-information page.
+
+**Decision.** Labels are not adopted and not combined with the rewrite. The code and result files stay on the
+`chunk-labels` branch so these numbers can be reproduced, and main stays lean. The test split was NOT re-run; CI minimums are unchanged. I am stopping retrieval tuning here: four
+approaches on these pages (company header, routing, rewrite, section labels) moved one to four questions each, and
+continuing would mean fitting the dev set. The remaining misses are recorded as a known limitation.
+
+## 15. Lessons so far
 
 - Measuring retrieval separately paid off: every wrong test answer traces back to evidence missing from the top 10.
 - On a small set, most "improvements" are noise. Writing down predictions before measuring caught several wrong ones.
@@ -366,12 +445,17 @@ for three), and the ORIGINAL question goes to the unchanged answer prompt with t
   second, stricter measure.
 - A refusal is a better failure than a confident wrong answer, and a change that converts one into the other (q113)
   should count against it.
+- A fix should be checked on the questions that motivated it, not only on the total: query rewriting raised dev
+  R@10, but mostly through other questions (section 14).
 
-## 15. Current limitations and next steps
+## 16. Current limitations and next steps
 
 Known weak spots: corporate-information pages (auditor, committee chair, board roles), SD Guthrie's "Group at a
-Glance" figures, tables extracted as single words, and comparison questions.
+Glance" figures, tables extracted as single words, and comparison questions. Neither query rewriting nor section
+labels (section 14) fixed the corporate-information pages.
 
-- NEXT: corporate-information retrieval (KLK key-indicators table, auditor and board pages), then interview practice.
+- NEXT: licence, demo, resume bullets and interview practice.
+- Possible, if revisited: extract the corporate-information pages into a small role -> name table and look facts up
+  there, rather than search for them. This would need new questions to evaluate it fairly.
 - Possible: let the main judge grade the dev answers that code cannot decide, instead of grading them by hand.
 - Not planned unless there is lots of time: Neo4j graph layer, other retrieval weak spots, demo page.
