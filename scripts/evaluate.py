@@ -3,6 +3,7 @@
   python scripts/evaluate.py --config hybrid --split dev
   python scripts/evaluate.py --config hybrid --split dev --per-company
   python scripts/evaluate.py --config bm25 --split dev          # no embedding model needed
+  python scripts/evaluate.py --config hybrid --split dev --rewrite   # dev-only experiment, uses Gemini (cached)
 Use --split test only ONCE, for the final frozen configuration.
 """
 import argparse, csv, sys
@@ -18,13 +19,25 @@ ap.add_argument("--size", type=int, default=config.DEFAULT_CHUNK)
 ap.add_argument("--config", default="hybrid", choices=["dense", "bm25", "hybrid"])
 ap.add_argument("--split", default="dev", choices=["dev", "test", "all"])
 ap.add_argument("--per-company", action="store_true", help="search each named company separately for multi-company questions")
+ap.add_argument("--rewrite", action="store_true", help="also search with the question rewritten into report wording (dev only)")
 a = ap.parse_args()
+if a.rewrite and a.split != "dev":
+    sys.exit("--rewrite is a dev-only experiment. The test split was run once with the frozen system and stays closed.")
 
 chunks = load_chunks(config.CHUNKS, a.size)
 rows = load_golden(split=a.split)
-results = score_rows(rows, Retriever(chunks, a.config, a.size), per_company=a.per_company)
+retriever = Retriever(chunks, a.config, a.size)
+if a.rewrite:
+    from plantrag.llm import ask_llm
+    from plantrag.rewrite import RewriteRetriever
+    retriever = RewriteRetriever(retriever, ask_llm)
+results = score_rows(rows, retriever, per_company=a.per_company)
+if a.rewrite:
+    for r in results:
+        r["rewritten_query"], r["rewrite_how"] = retriever.log[r["question"]]
+    print(f"rewrites by the model: {sum(r['rewrite_how'] == 'model' for r in results)} of {len(results)} (others fell back)")
 
-tag = a.config + (" + per-company" if a.per_company else "")
+tag = a.config + (" + per-company" if a.per_company else "") + (" + rewrite" if a.rewrite else "")
 print(f"config {tag} | chunk size {a.size} | split {a.split} | {len(results)} answerable questions | strict scoring")
 if a.split != "dev":
     print("NOTE: the test split is for the final, frozen configuration only. Do not tune on it.")
@@ -44,7 +57,7 @@ print(f"\nnot in the top 10 ({len(misses)}):")
 for r in misses:
     print(f"  {r['id']} [{r['category']}] rank {r['rank_any']} | {r['question'][:70]}")
 print(f"\none question = {100 / max(len(results), 1):.1f} points on this split")
-out = config.EVAL / f"results_{a.size}_{a.config}{'_percompany' if a.per_company else ''}_{a.split}.csv"
+out = config.EVAL / f"results_{a.size}_{a.config}{'_percompany' if a.per_company else ''}{'_rewrite' if a.rewrite else ''}_{a.split}.csv"
 with open(out, "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, fieldnames=list(results[0].keys()))
     w.writeheader(); w.writerows(results)
