@@ -455,8 +455,34 @@ Glance" figures, tables extracted as single words, and comparison questions. Nei
 labels (section 14) fixed the corporate-information pages.
 
 - Done: MIT licence added (covers the code only; the annual reports are the companies' material).
-- NEXT: demo, resume bullets and interview practice.
+- Done: live demo website (section 17).
+- NEXT: resume bullets and interview practice.
 - Possible, if revisited: extract the corporate-information pages into a small role -> name table and look facts up
   there, rather than search for them. This would need new questions to evaluate it fairly.
 - Possible: let the main judge grade the dev answers that code cannot decide, instead of grading them by hand.
-- Not planned unless there is lots of time: Neo4j graph layer, other retrieval weak spots, demo page.
+- Not planned unless there is lots of time: Neo4j graph layer, other retrieval weak spots.
+
+## 17. Demo website (Streamlit Community Cloud)
+
+Live at https://plantation-rag.streamlit.app/. The code is in `app/`; nothing in `plantrag/` or `eval/` changed.
+
+- **Same configuration as the evaluation.** The page calls `answer_question` with the hybrid retriever, top 10 and
+  no decomposition, so what a visitor sees is the system the README numbers describe. Comparison questions across
+  all three companies are therefore still weak there (a question about all three founding years is refused).
+- **Where the index comes from.** The chunk file is close to the full text of the three reports, so I did not
+  commit it. I considered three options: download the PDFs from the company websites and rebuild the index at
+  startup (no copy kept, but about a minute slower and it breaks if a link moves), commit the chunk file (fast, but
+  republishes the reports, against my licence note), or keep the two index files in a private Hugging Face dataset.
+  I chose the private dataset. The app checks the SHA-256 fingerprint of both files and refuses to start if either
+  differs from the evaluated one.
+- **Hosting.** I planned a Hugging Face Space, but on my account Docker Spaces are now paid and the free CPU tier is
+  not offered, so the page runs on Streamlit Community Cloud instead. The trade-off is that the app sleeps after
+  12 hours without visitors and the next visitor waits about a minute.
+- **Fast first view.** The page and six example questions (dev questions only, never test) appear at once: their
+  answers are saved in `app/examples.json` and must equal the answers in `eval/answers_dev.csv`. bge-small loads in
+  a background thread, so only a typed question waits for it.
+- **Protecting the free Gemini quota.** Questions are limited to 300 characters; a cached reply costs nothing;
+  each visitor gets 5 new questions and the whole app 100 a day (`DEMO_DAILY_LIMIT`); a 429 from Gemini is retried
+  once and then shown as a friendly message.
+- **Tests.** `tests/test_demo_app.py` covers the limits, the fingerprint check and the background loader, and checks
+  that every number shown on the page appears in this README.

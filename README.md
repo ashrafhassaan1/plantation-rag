@@ -12,6 +12,10 @@ LLM judge I use for grading was calibrated against my own blind labels before I 
 
 Free tools only: local `bge-small` embeddings, BM25, Gemini free tier for answers, Groq free tier for the judge.
 
+**Live demo: [plantation-rag.streamlit.app](https://plantation-rag.streamlit.app/)**. Ask a question and see the
+answer, the cited company and page, and the passages it was based on. The free host puts the app to sleep after 12
+hours without visitors; if you see a wake-up button, click it and allow about a minute.
+
 ## Headline results
 
 | Measure | Dev | Test (held out, run once) |
@@ -305,9 +309,10 @@ python -m app.make_examples          # saves the example answers to app/examples
 streamlit run app/streamlit_app.py   # opens the demo at http://localhost:8501
 ```
 
-The hosted version cannot read `data/`, so it downloads `chunks_1200.json` and `embeddings_1200_1700.npy` from a
-private Hugging Face dataset (secrets `HF_DATASET`, `HF_TOKEN`, `GEMINI_API_KEY`) and refuses to start unless both
-files match the SHA-256 fingerprints of the evaluated ones. The report text is never committed to this repository.
+The live demo runs on Streamlit Community Cloud (branch `main`, entry point `app/streamlit_app.py`, packages from
+`app/requirements.txt`). It cannot read `data/`, so it downloads `chunks_1200.json` and `embeddings_1200_1700.npy`
+from a private Hugging Face dataset (secrets `HF_DATASET`, `HF_TOKEN`, `GEMINI_API_KEY`, set in the app's settings)
+and refuses to start unless both files match the SHA-256 fingerprints of the evaluated ones. The report text is never committed to this repository.
 Live questions are limited (5 per visitor, a daily cap, 300 characters) to protect the free Gemini quota; the
 example questions show saved answers and cost nothing.
 
@@ -344,8 +349,9 @@ affects how a number should be read, it is stated next to that number.
 - [x] Comparison-question decomposition (dev only, optional)
 - [x] Query rewriting and section labels for retrieval (dev only, optional; corporate-information pages still weak)
 - [x] MIT licence for the code
-- [ ] Next: demo page, interview preparation
-- [ ] Later: demo page; possibly a knowledge-graph layer with a multi-hop question set
+- [x] Live demo website (Streamlit Community Cloud), using the frozen configuration
+- [ ] Next: interview preparation
+- [ ] Later: possibly a knowledge-graph layer with a multi-hop question set
 
 ## Licence
 
@@ -365,7 +371,6 @@ eval/                golden_set_v2.csv (131 questions), result and label files, 
                      golden_set_v1_42.csv (the first 42 questions)
 tests/               pytest suite
 app/                 the demo website (Streamlit): page, index loading, quota limits, saved examples
-deploy/              the Hugging Face Space files (Dockerfile that builds the demo from this repository)
 experiments_legacy/  the earlier one-off experiments on the first 42 questions, kept for the record
 NOTES.md             development log: decisions, findings and mistakes, in order
 LICENSE              MIT licence (code only)
