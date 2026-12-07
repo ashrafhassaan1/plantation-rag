@@ -102,6 +102,15 @@ The code is a small Python package (`plantrag/`) with numbered pipeline scripts 
   prompt. If the model's plan is unusable, each company is searched with the original question.
 - This is an option (`--decompose`), not part of the frozen configuration. Results below.
 
+### 6. Retrieval experiments kept off main (query rewriting, section labels)
+- Query rewriting: the model rewrites the question as one search query in report wording (formal titles, headings, table labels).
+  The original and the rewritten query are both searched and the rankings fused with RRF; an unusable reply keeps the
+  original ranking.
+- Section labels: the BM25 text of each chunk gets the company's full name and its report section, taken from the
+  report's contents page. Embeddings and evidence checks use the original text.
+- Neither is part of the frozen configuration or of main. The code and result files are on the
+  [`chunk-labels` branch](https://github.com/ashrafhassaan1/plantation-rag/tree/chunk-labels); results below.
+
 ## Evaluation methodology
 
 ### Golden set (`eval/golden_set_v2.csv`)
@@ -215,6 +224,22 @@ The 80 non-exact answers are the meaningful figure, since exact matches are easy
 task (short factual answers against a known expected answer), 17 wrong answers is a small sample, and I am the only
 human grader.
 
+### Query rewriting and section labels (dev retrieval only, after the test run)
+
+| Dev retrieval (90) | R@1 | R@10 | MRR | Not in top 10 |
+|---|---|---|---|---|
+| Hybrid (frozen) | 0.37 | 0.83 | 0.52 | 15 |
+| Hybrid + rewrite | 0.34 | 0.88 | 0.53 | 11 |
+| Hybrid + section labels (BM25 only) | 0.36 | 0.83 | 0.51 | 15 |
+| Hybrid + labels + rewrite | 0.30 | 0.88 | 0.49 | 11 |
+
+With the rewrite, five questions entered the top 10 and one left, a net gain of about 4 points, just above my noise
+line, while R@1 dropped. The corporate-information pages that motivated it mostly still fail (1 of 6 fixed). I picked this fix after
+studying dev misses and cannot check it on the closed test split, so I kept it on an experiment branch and do not claim a
+measured improvement. Section labels on chunks (company name and report section, from each report's contents page,
+added to the BM25 text only) gave no net change and fixed none of the corporate-information questions; combined with
+the rewrite they only lowered R@1. I stopped tuning retrieval there. Details in NOTES.md section 14.
+
 ## Key engineering decisions
 
 | Decision | Why | Evidence |
@@ -276,8 +301,8 @@ Never use `--split test` while still changing things.
 
 - The test split is small (31 answerable, 4 unanswerable), so test figures have wide uncertainty.
 - Corporate-information pages (auditor, committee chair, board roles) and SD Guthrie's "Group at a Glance" page are
-  still weak spots for retrieval. Tables are extracted as plain text, so a table broken into single words can hide a
-  figure from search.
+  still weak spots for retrieval; query rewriting and section labels did not fix them. Tables are extracted as
+  plain text, so a table broken into single words can hide a figure from search.
 - Comparison questions remain the main weakness; decomposition helps on some and causes a new failure on one.
 - 49% of the questions ask for a number, and there are no true multi-hop (2 to 3 step) questions yet.
 - Unanswerable rows are checked by a single-term search, which is a weak test of absence.
@@ -303,7 +328,8 @@ affects how a number should be read, it is stated next to that number.
 - [x] CI: tests plus a metric gate
 - [x] LLM judge calibrated against blind human labels
 - [x] Comparison-question decomposition (dev only, optional)
-- [ ] Next: better retrieval of corporate-information pages (key-indicator tables, auditor and board pages)
+- [x] Query rewriting and section labels for retrieval (dev only, optional; corporate-information pages still weak)
+- [ ] Next: licence, demo page, interview preparation
 - [ ] Later: demo page; possibly a knowledge-graph layer with a multi-hop question set
 
 ## Folder map
