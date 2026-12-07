@@ -350,8 +350,6 @@ affects how a number should be read, it is stated next to that number.
 - [x] Query rewriting and section labels for retrieval (dev only, optional; corporate-information pages still weak)
 - [x] MIT licence for the code
 - [x] Live demo website (Streamlit Community Cloud), using the frozen configuration
-- [ ] Next: interview preparation
-- [ ] Later: possibly a knowledge-graph layer with a multi-hop question set
 
 ## Licence
 
