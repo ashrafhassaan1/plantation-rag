@@ -98,8 +98,27 @@ def _result(status, answer=REFUSAL, citations=(), problems=(), passages=()):
             "retrieved": [c["id"] for c in passages]}
 
 
-def answer_question(question, retriever, *, k=TOP_K, ask=ask_llm):
-    passages = [retriever.chunks[i] for i in retriever.search(question)[:k]]
+def find_passages(question, retriever, k, ask, decompose):
+    """(passages, sub-questions). With decompose=True, a question naming two or more companies is split into one
+    question per company (see decompose.py); every other question is searched exactly as before."""
+    if decompose:
+        from .decompose import passages_for_plan, plan_question  # imported here: decompose.py uses parse_reply above
+        plan, how = plan_question(question, ask)
+        if plan is not None:
+            picked = passages_for_plan(plan, retriever, k)
+            return [retriever.chunks[i] for i in picked], {"how": how, "plan": plan}
+    return [retriever.chunks[i] for i in retriever.search(question)[:k]], None
+
+
+def answer_question(question, retriever, *, k=TOP_K, ask=ask_llm, decompose=False):
+    passages, sub = find_passages(question, retriever, k, ask, decompose)
+    result = _answer(question, passages, ask)
+    result["sub_questions"] = sub
+    return result
+
+
+def _answer(question, passages, ask):
+    """The original question and the passages go to the model with the same prompt either way."""
     data = parse_reply(ask(build_prompt(question, passages)))
 
     if data is None or not isinstance(data.get("found"), bool):
