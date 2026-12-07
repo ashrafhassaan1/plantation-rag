@@ -454,7 +454,8 @@ Known weak spots: corporate-information pages (auditor, committee chair, board r
 Glance" figures, tables extracted as single words, and comparison questions. Neither query rewriting nor section
 labels (section 14) fixed the corporate-information pages.
 
-- NEXT: licence, demo, resume bullets and interview practice.
+- Done: MIT licence added (covers the code only; the annual reports are the companies' material).
+- NEXT: demo, resume bullets and interview practice.
 - Possible, if revisited: extract the corporate-information pages into a small role -> name table and look facts up
   there, rather than search for them. This would need new questions to evaluate it fairly.
 - Possible: let the main judge grade the dev answers that code cannot decide, instead of grading them by hand.

@@ -329,8 +329,17 @@ affects how a number should be read, it is stated next to that number.
 - [x] LLM judge calibrated against blind human labels
 - [x] Comparison-question decomposition (dev only, optional)
 - [x] Query rewriting and section labels for retrieval (dev only, optional; corporate-information pages still weak)
-- [ ] Next: licence, demo page, interview preparation
+- [x] MIT licence for the code
+- [ ] Next: demo page, interview preparation
 - [ ] Later: demo page; possibly a knowledge-graph layer with a multi-hop question set
+
+## Licence
+
+The code in this repository is released under the [MIT License](LICENSE). The licence covers my code and
+documentation only. The FY2025 annual reports of KLK, IOI and SD Guthrie belong to those companies and are not
+included in this repository. The evaluation files in `eval/` (golden set and answer files) quote short excerpts
+from those reports, with company and page references, for evaluation purposes; those excerpts remain the
+companies' material.
 
 ## Folder map
 
@@ -343,5 +352,6 @@ eval/                golden_set_v2.csv (131 questions), result and label files, 
 tests/               pytest suite
 experiments_legacy/  the earlier one-off experiments on the first 42 questions, kept for the record
 NOTES.md             development log: decisions, findings and mistakes, in order
+LICENSE              MIT licence (code only)
 data/                not in git (derived from the annual reports): PDFs, parsed text, chunks, embeddings, LLM cache
 ```
