@@ -1,0 +1,11 @@
+# packages the demo website needs (Streamlit Community Cloud reads this file; the Hugging Face Space installs it)
+# the CPU-only build of torch is much smaller than the default one, and the demo has no GPU
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+sentence-transformers
+rank_bm25
+numpy
+python-dotenv
+google-genai
+streamlit>=1.46
+huggingface_hub

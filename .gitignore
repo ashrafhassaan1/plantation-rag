@@ -19,3 +19,6 @@ cache/
 
 # the CI gate's minimum numbers must be tracked
 !eval/expected_metrics.json
+
+# the demo's saved example answers (question, answer, citations, chunk ids; no report text)
+!app/examples.json

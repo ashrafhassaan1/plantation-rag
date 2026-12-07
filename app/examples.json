@@ -1,0 +1,162 @@
+[
+ {
+  "id": "q002",
+  "label": "KLK's landbank",
+  "question": "How large is the total plantation landbank of KLK?",
+  "status": "answered",
+  "answer": "355,828 hectares",
+  "citations": [
+   {
+    "chunk_id": "klk_2025_00047",
+    "company": "klk_2025",
+    "page": 28
+   }
+  ],
+  "retrieved": [
+   "klk_2025_00002",
+   "klk_2025_00003",
+   "klk_2025_00096",
+   "klk_2025_00047",
+   "klk_2025_00201",
+   "klk_2025_00514",
+   "klk_2025_00112",
+   "klk_2025_00237",
+   "klk_2025_00209",
+   "klk_2025_00048"
+  ]
+ },
+ {
+  "id": "q017",
+  "label": "IOI's estates and mills",
+  "question": "How many estates and palm oil mills does IOI have across Malaysia and Indonesia?",
+  "status": "answered",
+  "answer": "94 estates and 15 palm oil mills",
+  "citations": [
+   {
+    "chunk_id": "ioi_2025_00144",
+    "company": "ioi_2025",
+    "page": 70
+   }
+  ],
+  "retrieved": [
+   "ioi_2025_00144",
+   "ioi_2025_00001",
+   "ioi_2025_00154",
+   "ioi_2025_00010",
+   "sdguthrie_2025_00536",
+   "sdguthrie_2025_00540",
+   "sdguthrie_2025_00538",
+   "ioi_2025_00000",
+   "ioi_2025_00002",
+   "sdguthrie_2025_00541"
+  ]
+ },
+ {
+  "id": "q096",
+  "label": "SD Guthrie's GenomeSelect yields",
+  "question": "How much higher a yield did GenomeSelect-planted fields achieve than fields planted with calix600?",
+  "status": "answered",
+  "answer": "15-21% higher yield",
+  "citations": [
+   {
+    "chunk_id": "sdguthrie_2025_00130",
+    "company": "sdguthrie_2025",
+    "page": 59
+   }
+  ],
+  "retrieved": [
+   "sdguthrie_2025_00130",
+   "sdguthrie_2025_00129",
+   "sdguthrie_2025_00092",
+   "sdguthrie_2025_00131",
+   "ioi_2025_00151",
+   "ioi_2025_00160",
+   "sdguthrie_2025_00135",
+   "sdguthrie_2025_00096",
+   "ioi_2025_00118",
+   "ioi_2025_00120"
+  ]
+ },
+ {
+  "id": "q115",
+  "label": "Compare dividends: KLK vs SD Guthrie",
+  "question": "Which declared the higher dividend per share, KLK or SD Guthrie?",
+  "status": "answered",
+  "answer": "KLK declared a higher dividend per share (60 sen) compared to SD Guthrie (total dividend of 18.10 sen per share for FY2025).",
+  "citations": [
+   {
+    "chunk_id": "klk_2025_00002",
+    "company": "klk_2025",
+    "page": 4
+   },
+   {
+    "chunk_id": "sdguthrie_2025_00069",
+    "company": "sdguthrie_2025",
+    "page": 34
+   }
+  ],
+  "retrieved": [
+   "sdguthrie_2025_00069",
+   "sdguthrie_2025_00343",
+   "klk_2025_00002",
+   "sdguthrie_2025_00531",
+   "sdguthrie_2025_00018",
+   "klk_2025_00047",
+   "sdguthrie_2025_00030",
+   "sdguthrie_2025_00004",
+   "sdguthrie_2025_00005",
+   "sdguthrie_2025_00162"
+  ]
+ },
+ {
+  "id": "q012",
+  "label": "KLK chairman and COO",
+  "question": "How is KLK's Executive Chairman related to its Chief Operating Officer, Lee Jia Zhang?",
+  "status": "answered",
+  "answer": "The Executive Chairman, Tan Sri Dato’ Seri Lee Oi Hian, is the father of Lee Jia Zhang, the Chief Operating Officer.",
+  "citations": [
+   {
+    "chunk_id": "klk_2025_00008",
+    "company": "klk_2025",
+    "page": 12
+   },
+   {
+    "chunk_id": "klk_2025_00014",
+    "company": "klk_2025",
+    "page": 14
+   }
+  ],
+  "retrieved": [
+   "klk_2025_00022",
+   "klk_2025_00013",
+   "klk_2025_00026",
+   "klk_2025_00009",
+   "klk_2025_00014",
+   "klk_2025_00023",
+   "klk_2025_00008",
+   "klk_2025_00000",
+   "klk_2025_00021",
+   "klk_2025_00027"
+  ]
+ },
+ {
+  "id": "q127",
+  "label": "A question the reports can't answer",
+  "question": "How much bitcoin does KLK hold on its balance sheet?",
+  "status": "not_stated",
+  "answer": "Not stated in the reports",
+  "citations": [],
+  "retrieved": [
+   "klk_2025_00003",
+   "klk_2025_00002",
+   "klk_2025_00237",
+   "klk_2025_00295",
+   "klk_2025_00096",
+   "klk_2025_00305",
+   "klk_2025_00256",
+   "klk_2025_00118",
+   "ioi_2025_00139",
+   "klk_2025_00095"
+  ]
+ }
+]
